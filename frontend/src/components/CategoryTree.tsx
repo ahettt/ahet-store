@@ -36,7 +36,7 @@ export function CategoryTree({
             <div
               className={`flex items-center rounded-md border-l-2 transition ${
                 isActive
-                  ? 'border-brand bg-brand-light'
+                  ? 'border-gray-900 bg-gray-100'
                   : 'border-transparent hover:bg-gray-50'
               }`}
               style={{ paddingLeft: `${depth * 14}px` }}

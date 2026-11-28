@@ -76,5 +76,6 @@
     "addToCart": "Add to cart",
     "copyHint": "Click again to copy the product link.",
     "copied": "Product link copied to the clipboard!"
-  }
+  },
+  "filters": "Categories and filters"
 }

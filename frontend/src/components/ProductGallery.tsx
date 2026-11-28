@@ -27,12 +27,12 @@ export function ProductGallery({
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-lg border border-gray-200 bg-gray-50">
+      <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-fog">
         {count > 0 ? (
           <img
             src={urls[safeIndex]}
             alt={alt}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-contain p-8 mix-blend-multiply dark:mix-blend-normal"
           />
         ) : (
           <span className="text-sm text-gray-400">{t('gallery.noImage')}</span>
@@ -78,7 +78,7 @@ export function ProductGallery({
                   : 'border-transparent hover:border-gray-300'
               }`}
             >
-              <img src={url} alt="" className="h-full w-full object-cover" />
+              <img src={url} alt="" className="h-full w-full bg-fog object-contain p-1 mix-blend-multiply dark:mix-blend-normal" />
             </button>
           ))}
         </div>

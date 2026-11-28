@@ -99,7 +99,7 @@ function Workspace({
     <div className="mx-auto max-w-6xl p-6">
       <div className="mb-4 flex items-center gap-2">
         <h1 className="text-2xl font-bold text-gray-900">{t('page.title')}</h1>
-        <span className="rounded-full bg-red-600 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-white">
+        <span className="rounded-full border border-gray-300 px-2.5 py-0.5 text-xs font-semibold text-gray-700">
           {roleLabel(user)}
         </span>
         <StatusToggle />

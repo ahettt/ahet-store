@@ -84,7 +84,7 @@ export function OrderSuccessPage() {
 
         <Link
           to="/"
-          className="mt-6 inline-block rounded-md bg-brand px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark"
+          className="mt-6 inline-block rounded-md bg-ink px-6 py-2.5 text-sm font-semibold text-ink-fg transition hover:bg-ink-hover"
         >
           {t('success.continueShopping')}
         </Link>

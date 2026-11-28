@@ -112,7 +112,7 @@ export function SupportChatWidget() {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label={t('supportChat.widgetLabel')}
-        className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-brand text-white shadow-lg transition hover:bg-brand-dark"
+        className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-ink text-ink-fg shadow-lg transition hover:bg-ink-hover"
       >
         {open ? (
           <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -138,7 +138,7 @@ export function SupportChatWidget() {
           ref={panelRef}
           className="fixed bottom-24 right-5 z-40 flex h-[28rem] w-[22rem] max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-2xl"
         >
-          <div className="flex items-center gap-2 border-b border-brand-dark/30 bg-brand px-4 py-3 text-white">
+          <div className="flex items-center gap-2 border-b border-gray-200 bg-ink px-4 py-3 text-ink-fg">
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-sm font-bold">
               A
             </span>

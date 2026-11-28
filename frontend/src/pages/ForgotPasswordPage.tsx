@@ -51,7 +51,7 @@ export function ForgotPasswordPage() {
           <button
             type="submit"
             disabled={busy}
-            className="rounded-md bg-brand px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark disabled:opacity-60"
+            className="rounded-md bg-ink px-4 py-2.5 text-sm font-semibold text-ink-fg transition hover:bg-ink-hover disabled:opacity-60"
           >
             {busy ? t('forgot.sending') : t('forgot.send')}
           </button>

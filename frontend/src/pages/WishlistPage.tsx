@@ -38,7 +38,7 @@ export function WishlistPage() {
           </p>
           <Link
             to="/"
-            className="inline-block rounded-md bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-dark"
+            className="inline-block rounded-md bg-ink px-4 py-2 text-sm font-semibold text-ink-fg transition hover:bg-ink-hover"
           >
             {t('wishlist.toCatalog')}
           </Link>

@@ -75,10 +75,10 @@ export function CartDrawer() {
             to="/cart"
             onClick={closeDrawer}
             aria-disabled={totalQuantity === 0}
-            className={`block rounded-md px-4 py-2.5 text-center text-sm font-semibold text-white transition ${
+            className={`block rounded-md px-4 py-2.5 text-center text-sm font-semibold transition ${
               totalQuantity === 0
-                ? 'pointer-events-none bg-gray-300'
-                : 'bg-brand hover:bg-brand-dark'
+                ? 'pointer-events-none bg-gray-300 text-white'
+                : 'bg-ink text-ink-fg hover:bg-ink-hover'
             }`}
           >
             {t('drawer.checkout')}

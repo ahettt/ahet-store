@@ -84,7 +84,7 @@ export function ProductDetail() {
           <div className="flex items-baseline gap-3">
             {onSale ? (
               <>
-                <span className="text-3xl font-extrabold tracking-tight text-brand">
+                <span className="text-3xl font-bold tracking-tight text-brand">
                   {formatPrice(product.discount_price!)}
                 </span>
                 <span className="text-lg text-gray-400 line-through">
@@ -171,8 +171,8 @@ function AddToCartButton({
       type="button"
       onClick={handleClick}
       disabled={disabled || isAdding}
-      className={`w-fit rounded-md px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition disabled:cursor-not-allowed disabled:opacity-50 ${
-        added ? 'bg-green-600' : 'bg-brand hover:bg-brand-dark'
+      className={`w-fit rounded-full px-7 py-3 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
+        added ? 'bg-green-600 text-white' : 'bg-ink text-ink-fg hover:bg-ink-hover'
       }`}
     >
       {disabled ? t('stock.out') : added ? t('product.added') : t('product.addToCart')}

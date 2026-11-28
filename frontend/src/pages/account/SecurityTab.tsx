@@ -222,7 +222,7 @@ function ChangePasswordForm() {
         <button
           type="submit"
           disabled={busy}
-          className="w-fit rounded-md bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-dark disabled:opacity-60"
+          className="w-fit rounded-md bg-ink px-4 py-2 text-sm font-semibold text-ink-fg transition hover:bg-ink-hover disabled:opacity-60"
         >
           {busy ? t('common.saving') : t('security.password.submit')}
         </button>

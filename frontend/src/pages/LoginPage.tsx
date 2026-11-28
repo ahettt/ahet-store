@@ -126,7 +126,7 @@ export function LoginPage() {
         <button
           type="submit"
           disabled={busy}
-          className="rounded-md bg-brand px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark disabled:opacity-60"
+          className="rounded-md bg-ink px-4 py-2.5 text-sm font-semibold text-ink-fg transition hover:bg-ink-hover disabled:opacity-60"
         >
           {busy ? t('login.submitting') : t('login.submit')}
         </button>
@@ -182,7 +182,7 @@ function DemoAccounts({
             type="button"
             disabled={disabled}
             onClick={() => onPick(account)}
-            className="flex items-center justify-between gap-3 rounded-lg border border-gray-200 px-3 py-2 text-left transition hover:border-brand hover:bg-brand-light disabled:opacity-60"
+            className="flex items-center justify-between gap-3 rounded-lg border border-gray-200 px-3 py-2 text-left transition hover:border-gray-400 hover:bg-gray-50 disabled:opacity-60"
           >
             <span className="text-sm font-semibold text-gray-900">{t(`login.demo.roles.${account.role}.label`)}</span>
             <span className="truncate text-xs text-gray-500">{t(`login.demo.roles.${account.role}.hint`)}</span>
@@ -348,7 +348,7 @@ function EmailOtpScreen({
           <button
             type="submit"
             disabled={busy || code.length < 6}
-            className="w-full rounded-md bg-brand px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark disabled:opacity-60"
+            className="w-full rounded-md bg-ink px-4 py-2.5 text-sm font-semibold text-ink-fg transition hover:bg-ink-hover disabled:opacity-60"
           >
             {busy ? t('emailOtp.verifying') : t('emailOtp.confirm')}
           </button>

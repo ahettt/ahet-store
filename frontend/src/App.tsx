@@ -137,7 +137,7 @@ function PriceFilter({
       </div>
       <button
         type="submit"
-        className="mt-2 w-full rounded-md bg-gray-900 px-3 py-1.5 text-sm font-medium text-white transition hover:bg-gray-700"
+        className="mt-2 w-full rounded-md bg-ink px-3 py-1.5 text-sm font-medium text-ink-fg transition hover:bg-ink-hover"
       >
         {t('priceFilter.apply')}
       </button>
@@ -146,6 +146,7 @@ function PriceFilter({
 }
 
 function App() {
+  const [filtersOpen, setFiltersOpen] = useState(false)
   const { t } = useTranslation('catalog')
   const [searchParams, setSearchParams] = useSearchParams()
   const query = (searchParams.get('q') ?? '').trim()
@@ -305,8 +306,19 @@ function App() {
     hasPriceFilter && visibleCount === 0 && !categoryQuery.isLoading
 
   return (
-    <div className="mx-auto flex max-w-7xl flex-col gap-8 p-4 sm:p-6 lg:flex-row lg:p-8">
+    <div className="mx-auto flex max-w-7xl flex-col gap-6 p-4 sm:p-6 lg:flex-row lg:gap-8 lg:p-8">
       <aside className="w-full shrink-0 lg:w-64">
+        {/* On phones the filters and category list fold away so products come first. */}
+        <button
+          type="button"
+          onClick={() => setFiltersOpen((open) => !open)}
+          aria-expanded={filtersOpen}
+          className="flex w-full items-center justify-between rounded-md border border-gray-200 px-3 py-2 text-sm font-medium text-gray-900 lg:hidden"
+        >
+          {t('filters')}
+          <span aria-hidden="true">{filtersOpen ? '−' : '+'}</span>
+        </button>
+        <div className={`${filtersOpen ? 'mt-3' : 'hidden'} lg:mt-0 lg:block`}>
         {/* Price filter applies to the category/all views; search is server-ranked,
             so hide it there rather than show an active filter that does nothing. */}
         {!query && <PriceFilter min={priceMin} max={priceMax} onApply={setPriceRange} />}
@@ -316,7 +328,7 @@ function App() {
             onClick={() => selectCategory(null)}
             className={`flex items-center justify-between rounded-md border-l-2 px-3 py-2 text-left text-sm transition ${
               !query && selectedCategoryId === null
-                ? 'border-brand bg-brand-light font-semibold text-brand'
+                ? 'border-gray-900 bg-gray-100 font-semibold text-gray-900'
                 : 'border-transparent text-gray-600 hover:bg-gray-50 hover:text-gray-900'
             }`}
           >
@@ -335,6 +347,7 @@ function App() {
             onToggle={toggleExpand}
           />
         </nav>
+        </div>
       </aside>
 
       <main className="min-w-0 flex-1">

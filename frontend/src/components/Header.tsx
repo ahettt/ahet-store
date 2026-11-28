@@ -19,7 +19,7 @@ export function Header() {
   const { count: wishlistCount } = useWishlist()
 
   return (
-    <header className="sticky top-0 z-[60] border-t-[3px] border-brand border-b border-gray-100 bg-white/95 shadow-sm backdrop-blur">
+    <header className="sticky top-0 z-[60] border-b border-gray-200 bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-2 gap-y-2 px-4 py-3 sm:flex-nowrap sm:gap-4 sm:px-6">
         {/* Logo / store name */}
         <Link
@@ -37,7 +37,7 @@ export function Header() {
           <button
             type="button"
             onClick={openDrawer}
-            className="inline-flex shrink-0 items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-gray-700 transition hover:bg-brand-light hover:text-brand"
+            className="inline-flex shrink-0 items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-100 hover:text-gray-900"
           >
             <svg
               className="h-5 w-5"
@@ -61,7 +61,7 @@ export function Header() {
         {user && !isStaff && (
           <Link
             to="/wishlist"
-            className="inline-flex shrink-0 items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-gray-700 transition hover:bg-brand-light hover:text-brand"
+            className="inline-flex shrink-0 items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-100 hover:text-gray-900"
           >
             <svg
               className="h-5 w-5"
@@ -83,7 +83,7 @@ export function Header() {
         {isStaff && (
           <Link
             to="/support/admin"
-            className="inline-flex shrink-0 items-center gap-2 rounded-md bg-gray-900 px-3 py-2 text-sm font-semibold text-white transition hover:bg-gray-700"
+            className="inline-flex shrink-0 items-center gap-2 rounded-md bg-ink px-3 py-2 text-sm font-semibold text-ink-fg transition hover:bg-ink-hover"
           >
             {t('header.supportPanel')}
           </Link>
@@ -95,7 +95,7 @@ export function Header() {
           onClick={toggleTheme}
           aria-label={theme === 'dark' ? t('header.themeToLight') : t('header.themeToDark')}
           title={theme === 'dark' ? t('header.themeLight') : t('header.themeDark')}
-          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-gray-600 transition hover:bg-brand-light hover:text-brand"
+          className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-md text-gray-600 transition hover:bg-gray-100 hover:text-gray-900 sm:inline-flex"
         >
           {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
         </button>
@@ -106,7 +106,7 @@ export function Header() {
         {user ? (
           <Link
             to="/account"
-            className="inline-flex shrink-0 items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-gray-700 transition hover:bg-brand-light hover:text-brand"
+            className="inline-flex shrink-0 items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-100 hover:text-gray-900"
           >
             <svg
               className="h-5 w-5"
@@ -126,7 +126,7 @@ export function Header() {
         ) : (
           <Link
             to="/login"
-            className="shrink-0 rounded-md px-3 py-2 text-sm font-medium text-gray-700 transition hover:bg-brand-light hover:text-brand"
+            className="shrink-0 rounded-md px-3 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-100 hover:text-gray-900"
           >
             {t('header.signIn')}
           </Link>

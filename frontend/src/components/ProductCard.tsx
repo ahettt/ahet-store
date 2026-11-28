@@ -32,12 +32,12 @@ export function ProductCard({
     ? Number(product.price) - Number(product.discount_price)
     : 0
   const hoverEffect = noZoom
-    ? 'hover:border-gray-300 hover:shadow-md'
-    : 'hover:-translate-y-1 hover:border-gray-300 hover:shadow-xl'
+    ? 'hover:border-gray-300'
+    : 'hover:border-gray-300'
 
   return (
     <div
-      className={`group relative z-10 flex h-full flex-col rounded-xl border border-gray-200 bg-white shadow-sm transition-all duration-300 ${hoverEffect} ${
+      className={`group relative z-10 flex h-full flex-col rounded-xl border border-transparent bg-white p-2 transition-colors duration-200 ${hoverEffect} ${
         isUnavailable ? 'opacity-60' : ''
       }`}
     >
@@ -46,12 +46,12 @@ export function ProductCard({
       <WishlistButton
         productId={product.id}
         size="sm"
-        className="absolute right-2 top-2 z-20"
+        className="absolute right-4 top-4 z-20"
       />
 
       {/* "New" badge — card-level overlay so it sits above the image slider */}
       {product.is_new && (
-        <span className="absolute left-2 top-2 z-20 rounded bg-emerald-500 px-2 py-1 text-xs font-semibold uppercase tracking-wide text-white">
+        <span className="absolute left-4 top-4 z-20 rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-gray-900 ring-1 ring-gray-200">
           {t('card.new')}
         </span>
       )}
@@ -63,12 +63,12 @@ export function ProductCard({
         to={`/product/${product.slug}`}
       />
 
-      <div className="flex flex-1 flex-col gap-2 p-4">
-        <span className="text-xs font-medium uppercase tracking-wide text-gray-400">
+      <div className="flex flex-1 flex-col gap-1.5 px-2 pb-2 pt-3">
+        <span className="text-xs text-gray-500">
           {product.category.name}
         </span>
         <Link to={`/product/${product.slug}`}>
-          <h2 className="line-clamp-2 text-sm font-semibold text-gray-900 transition hover:text-brand">
+          <h2 className="line-clamp-2 text-[15px] leading-snug font-semibold text-gray-900 transition hover:underline">
             {product.title}
           </h2>
         </Link>
@@ -98,7 +98,7 @@ export function ProductCard({
               <span className="text-sm text-gray-400 line-through">
                 {formatPrice(product.price)}
               </span>
-              <span className="text-2xl font-extrabold tracking-tight text-brand">
+              <span className="text-xl font-bold tracking-tight text-brand">
                 {formatPrice(product.discount_price!)}
               </span>
               <span className="mt-0.5 text-xs font-semibold text-green-600">
@@ -106,14 +106,14 @@ export function ProductCard({
               </span>
             </div>
           ) : (
-            <span className="text-2xl font-extrabold tracking-tight text-gray-900">
+            <span className="text-xl font-bold tracking-tight text-gray-900">
               {formatPrice(product.price)}
             </span>
           )}
 
           {/* Bonus indicator (loyalty is hidden from staff) */}
           {!isStaff && (
-            <div className="mt-2 inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700">
+            <div className="mt-1 inline-flex items-center gap-1 text-xs text-gray-500">
               <CoinIcon />{t('card.bonus', { count: product.bonus_amount })}
             </div>
           )}
@@ -161,7 +161,7 @@ function BuyButton({
       <button
         type="button"
         disabled
-        className="mt-3 w-full cursor-not-allowed rounded-md bg-gray-200 px-4 py-2 text-sm font-semibold text-gray-500"
+        className="mt-3 w-full cursor-not-allowed rounded-full bg-gray-100 px-4 py-2 text-sm font-semibold text-gray-500"
       >
         {t('stock.out')}
       </button>
@@ -173,8 +173,8 @@ function BuyButton({
       type="button"
       onClick={handleClick}
       disabled={busy}
-      className={`mt-3 w-full rounded-md px-4 py-2 text-sm font-semibold text-white shadow-sm transition disabled:opacity-70 ${
-        added ? 'bg-green-600' : 'bg-brand hover:bg-brand-dark'
+      className={`mt-3 w-full rounded-full px-4 py-2 text-sm font-semibold transition disabled:opacity-70 ${
+        added ? 'bg-green-600 text-white' : 'bg-ink text-ink-fg hover:bg-ink-hover'
       }`}
     >
       {added ? t('card.added') : t('card.buy')}

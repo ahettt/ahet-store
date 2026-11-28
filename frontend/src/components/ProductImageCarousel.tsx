@@ -39,13 +39,13 @@ export function ProductImageCarousel({
   }
 
   return (
-    <div className="relative aspect-square overflow-hidden rounded-t-xl bg-gray-50">
+    <div className="relative aspect-square overflow-hidden rounded-lg bg-fog">
       {count > 0 ? (
         <Link to={to} className="block h-full w-full">
           <img
             src={urls[safeIndex]}
             alt={alt}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-contain p-5 mix-blend-multiply dark:mix-blend-normal"
             loading="lazy"
           />
         </Link>
@@ -61,7 +61,7 @@ export function ProductImageCarousel({
             type="button"
             onClick={(e) => step(e, -1)}
             aria-label={t('gallery.previous')}
-            className="absolute left-1.5 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-gray-700 shadow-sm ring-1 ring-gray-200 backdrop-blur transition hover:bg-white"
+            className="absolute left-1.5 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-gray-700 opacity-0 ring-1 ring-gray-200 transition group-hover:opacity-100 focus-visible:opacity-100 hover:bg-white"
           >
             <Chevron dir="left" />
           </button>
@@ -69,7 +69,7 @@ export function ProductImageCarousel({
             type="button"
             onClick={(e) => step(e, 1)}
             aria-label={t('gallery.next')}
-            className="absolute right-1.5 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-gray-700 shadow-sm ring-1 ring-gray-200 backdrop-blur transition hover:bg-white"
+            className="absolute right-1.5 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-gray-700 opacity-0 ring-1 ring-gray-200 transition group-hover:opacity-100 focus-visible:opacity-100 hover:bg-white"
           >
             <Chevron dir="right" />
           </button>

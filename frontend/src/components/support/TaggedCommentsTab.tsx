@@ -114,7 +114,7 @@ function TaggedComment({ comment }: { comment: TaggedCommentOut }) {
           type="button"
           onClick={sendReply}
           disabled={!text.trim() || replyMutation.isPending}
-          className="shrink-0 rounded-md bg-gray-900 px-3 py-2 text-sm font-semibold text-white transition hover:bg-gray-700 disabled:opacity-60"
+          className="shrink-0 rounded-md bg-ink px-3 py-2 text-sm font-semibold text-ink-fg transition hover:bg-ink-hover disabled:opacity-60"
         >
           {t('tagged.reply')}
         </button>

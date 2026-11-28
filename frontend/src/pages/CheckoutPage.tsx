@@ -280,7 +280,7 @@ export function CheckoutPage() {
             <button
               type="submit"
               disabled={checkout.isPending}
-              className="flex w-full items-center justify-center gap-2 rounded-md bg-brand px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-md bg-ink px-4 py-2.5 text-sm font-semibold text-ink-fg transition hover:bg-ink-hover disabled:cursor-not-allowed disabled:opacity-60"
             >
               {checkout.isPending && (
                 <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
