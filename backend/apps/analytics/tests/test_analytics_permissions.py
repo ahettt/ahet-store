@@ -10,9 +10,22 @@ rejected before any handler runs, and an account that has been deactivated
 loses access even while holding a still-unexpired token.
 """
 import pytest
+from django.db import connection
 
 LEAD = "/api/analytics/lead"
 OPERATOR = "/api/analytics/operator"
+ON_SQLITE = connection.vendor == "sqlite"
+
+
+def _assert_authorized(api, headers):
+    """Passing the staff gate means reaching the dashboard query. On sqlite that
+    (Postgres-only) query raises ValueError; on Postgres it returns 200. Either
+    way the request was not rejected with 403."""
+    if ON_SQLITE:
+        with pytest.raises(ValueError):
+            api.get(OPERATOR, headers=headers)
+    else:
+        assert api.get(OPERATOR, headers=headers).status_code == 200
 
 
 # --- Anonymous ---------------------------------------------------------------
@@ -75,17 +88,12 @@ def test_operator_deactivated_staff_rejected(api, bearer, make_user):
 
 @pytest.mark.django_db
 def test_operator_staff_passes_permission_gate(api, bearer, make_user):
-    # Active staff clear _require_staff and go on to build the (Postgres-only)
-    # trending query, which raises on the sqlite test DB. Reaching that query —
-    # rather than getting a 403 — is proof the operator was authorized.
     operator = make_user("operator", is_staff=True)
-    with pytest.raises(ValueError):
-        api.get(OPERATOR, headers=bearer(operator))
+    _assert_authorized(api, bearer(operator))
 
 
 @pytest.mark.django_db
 def test_operator_superuser_passes_permission_gate(api, bearer, make_user):
     # A superuser is also staff-privileged for the operator dashboard.
     lead = make_user("lead", is_staff=True, is_superuser=True)
-    with pytest.raises(ValueError):
-        api.get(OPERATOR, headers=bearer(lead))
+    _assert_authorized(api, bearer(lead))

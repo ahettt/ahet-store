@@ -11,6 +11,11 @@ non-search behaviour is asserted fully.
 from decimal import Decimal
 
 import pytest
+from django.db import connection
+
+# Postgres-only features (trigram search, Extract on intervals) are skipped on
+# the default sqlite test DB and run in CI against Postgres.
+ON_SQLITE = connection.vendor == "sqlite"
 
 from apps.catalog.models import Category, Product
 
@@ -90,14 +95,16 @@ class TestListProducts:
         titles = [p["title"] for p in api.get(LIST).json()]
         assert "Mid" not in titles  # 'Mid' is is_active=False
 
-    @pytest.mark.skip(
+    @pytest.mark.skipif(
+        ON_SQLITE,
         reason="sort=popular uses with_trending_score() (Extract-epoch / DurationField), "
         "which is Postgres-only and raises on the sqlite test DB."
     )
     def test_sort_popular(self, api, tree):
         api.get(LIST, {"sort": "popular"})
 
-    @pytest.mark.skip(
+    @pytest.mark.skipif(
+        ON_SQLITE,
         reason="q= search uses TrigramWordSimilarity (WORD_SIMILARITY), Postgres-only; "
         "raises 'no such function' on the sqlite test DB."
     )

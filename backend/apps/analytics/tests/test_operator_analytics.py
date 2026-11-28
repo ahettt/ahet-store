@@ -21,6 +21,11 @@ Consequences for this file:
 from datetime import timedelta
 
 import pytest
+from django.db import connection
+
+# Postgres-only features (trigram search, Extract on intervals) are skipped on
+# the default sqlite test DB and run in CI against Postgres.
+ON_SQLITE = connection.vendor == "sqlite"
 from django.utils import timezone
 
 from apps.support.models import SupportTicket
@@ -29,6 +34,7 @@ OPERATOR = "/api/analytics/operator"
 
 # Applied to every metric test that needs a 200 response body.
 sqlite_trending_xfail = pytest.mark.xfail(
+    ON_SQLITE,
     raises=ValueError,
     strict=False,
     reason="operator dashboard's with_trending_score() uses Extract on a "
@@ -43,6 +49,7 @@ def _body(api, bearer, staff):
 
 
 # --- The documented SQLite limitation ---------------------------------------
+@pytest.mark.skipif(not ON_SQLITE, reason="documents the sqlite limitation only")
 @pytest.mark.django_db
 def test_trending_query_is_postgres_only_on_sqlite(api, bearer, make_user):
     operator = make_user("operator", is_staff=True)

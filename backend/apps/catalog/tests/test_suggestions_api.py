@@ -5,6 +5,11 @@ work. The scored trigram path is Postgres-only (WORD_SIMILARITY) and raises on
 sqlite, so it is skipped with a reason.
 """
 import pytest
+from django.db import connection
+
+# Postgres-only features (trigram search, Extract on intervals) are skipped on
+# the default sqlite test DB and run in CI against Postgres.
+ON_SQLITE = connection.vendor == "sqlite"
 
 URL = "/api/catalog/suggestions"
 
@@ -29,7 +34,8 @@ class TestSuggestions:
     def test_is_public_no_auth(self, api):
         assert api.get(URL, {"q": ""}).status_code == 200
 
-    @pytest.mark.skip(
+    @pytest.mark.skipif(
+        ON_SQLITE,
         reason="Non-empty suggestions use TrigramWordSimilarity (WORD_SIMILARITY), "
         "Postgres-only; raises 'no such function' on the sqlite test DB."
     )

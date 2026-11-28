@@ -18,6 +18,11 @@ import json
 from decimal import Decimal
 
 import pytest
+from django.db import connection
+
+# Postgres-only features (trigram search, Extract on intervals) are skipped on
+# the default sqlite test DB and run in CI against Postgres.
+ON_SQLITE = connection.vendor == "sqlite"
 
 LIST = "/api/staff/catalog/products"
 
@@ -37,7 +42,8 @@ class TestStaffListAuth:
     def test_non_staff_forbidden(self, api, bearer, make_user):
         assert api.get(LIST, headers=bearer(make_user("cust"))).status_code == 403
 
-    @pytest.mark.skip(
+    @pytest.mark.skipif(
+        ON_SQLITE,
         reason="Success serializes with_trending_score() (Extract-epoch/DurationField), "
         "Postgres-only; raises on the sqlite test DB."
     )
@@ -89,7 +95,8 @@ class TestStaffUpdateValidation:
         p.refresh_from_db()
         assert p.stock == 10  # not persisted
 
-    @pytest.mark.skip(
+    @pytest.mark.skipif(
+        ON_SQLITE,
         reason="A successful edit returns Product.objects.with_trending_score().get(...), "
         "Postgres-only; raises on the sqlite test DB."
     )
