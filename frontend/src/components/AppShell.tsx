@@ -1,22 +1,29 @@
+import { lazy, Suspense } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import App from '../App'
 import { useAuth } from '../hooks/useAuth'
 import { useCartUI } from '../hooks/useCartUI'
-import { AccountPage } from '../pages/AccountPage'
-import { AdminSupportPage } from '../pages/AdminSupportPage'
 import { CartPage } from '../pages/CartPage'
-import { CheckoutPage } from '../pages/CheckoutPage'
 import { ForgotPasswordPage } from '../pages/ForgotPasswordPage'
 import { LoginPage } from '../pages/LoginPage'
 import { ResetPasswordPage } from '../pages/ResetPasswordPage'
 import { OrderSuccessPage } from '../pages/OrderSuccessPage'
 import { ProductDetail } from '../pages/ProductDetail'
 import { RegisterPage } from '../pages/RegisterPage'
-import { UserSupportPage } from '../pages/UserSupportPage'
 import { WishlistPage } from '../pages/WishlistPage'
 import { Header } from './Header'
 import { ImpersonationBanner } from './ImpersonationBanner'
 import { SupportChatWidget } from './SupportChatWidget'
+
+// Pages most visitors never open load on demand, keeping the storefront bundle small.
+const AccountPage = lazy(() => import('../pages/AccountPage').then((m) => ({ default: m.AccountPage })))
+const AdminSupportPage = lazy(() =>
+  import('../pages/AdminSupportPage').then((m) => ({ default: m.AdminSupportPage })),
+)
+const CheckoutPage = lazy(() => import('../pages/CheckoutPage').then((m) => ({ default: m.CheckoutPage })))
+const UserSupportPage = lazy(() =>
+  import('../pages/UserSupportPage').then((m) => ({ default: m.UserSupportPage })),
+)
 
 // When the cart drawer is open, shift the whole page left by the drawer width
 // (on wide screens) so the drawer occupies a right rail and never overlaps the
@@ -36,6 +43,7 @@ export function AppShell() {
     >
       <ImpersonationBanner />
       <Header />
+      <Suspense fallback={null}>
       <Routes>
         <Route path="/" element={<App />} />
         <Route path="/product/:slug" element={<ProductDetail />} />
@@ -51,6 +59,7 @@ export function AppShell() {
         <Route path="/me/support" element={<UserSupportPage />} />
         <Route path="/support/admin" element={<AdminSupportPage />} />
       </Routes>
+      </Suspense>
       {/* Support chat is for customers only (staff have the admin console), and
           is hidden on the dedicated full-page view. */}
       {user && !user.is_staff && !onSupportPage && <SupportChatWidget />}
