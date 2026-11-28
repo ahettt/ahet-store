@@ -1,8 +1,10 @@
+import { useTranslation } from 'react-i18next'
 import { useMySupportMetrics } from '../../api/generated/support/support'
 
 // The logged-in staff member's own (private) performance snapshot. Scores are
 // never shown to customers — only here and to superusers in the Django admin.
 export function MetricsCard() {
+  const { t } = useTranslation('support')
   const { data } = useMySupportMetrics()
   const m = data?.data
   if (!m) return null
@@ -11,14 +13,14 @@ export function MetricsCard() {
 
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-      <Stat label="Закрито звернень" value={m.resolved_tickets} />
-      <Stat label="Вирішено коментарів" value={m.comments_resolved} />
+      <Stat label={t('metrics.closedTickets')} value={m.resolved_tickets} />
+      <Stat label={t('metrics.commentsResolved')} value={m.comments_resolved} />
       <Stat
-        label="Позитивних оцінок"
+        label={t('metrics.positiveRatings')}
         value={rate}
-        hint={m.ratings_total ? `${m.ratings_positive}/${m.ratings_total}` : 'ще немає оцінок'}
+        hint={m.ratings_total ? `${m.ratings_positive}/${m.ratings_total}` : t('metrics.noRatings')}
       />
-      <Stat label="Всього оцінок" value={m.ratings_total} />
+      <Stat label={t('metrics.totalRatings')} value={m.ratings_total} />
     </div>
   )
 }

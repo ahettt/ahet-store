@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { productImageUrl } from '../api/http'
 
 // Product-page gallery: a large main image with prev/next arrows and a
@@ -10,6 +11,7 @@ export function ProductGallery({
   images: string[]
   alt: string
 }) {
+  const { t } = useTranslation('catalog')
   const urls = images
     .map((img) => productImageUrl(img))
     .filter((u): u is string => !!u)
@@ -33,7 +35,7 @@ export function ProductGallery({
             className="h-full w-full object-cover"
           />
         ) : (
-          <span className="text-sm text-gray-400">Немає зображення</span>
+          <span className="text-sm text-gray-400">{t('gallery.noImage')}</span>
         )}
 
         {count > 1 && (
@@ -41,7 +43,7 @@ export function ProductGallery({
             <button
               type="button"
               onClick={() => step(-1)}
-              aria-label="Попереднє зображення"
+              aria-label={t('gallery.previous')}
               className="absolute left-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-gray-700 shadow ring-1 ring-gray-200 backdrop-blur transition hover:bg-white"
             >
               <Chevron dir="left" />
@@ -49,7 +51,7 @@ export function ProductGallery({
             <button
               type="button"
               onClick={() => step(1)}
-              aria-label="Наступне зображення"
+              aria-label={t('gallery.next')}
               className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-gray-700 shadow ring-1 ring-gray-200 backdrop-blur transition hover:bg-white"
             >
               <Chevron dir="right" />
@@ -68,7 +70,7 @@ export function ProductGallery({
               key={i}
               type="button"
               onClick={() => setIndex(i)}
-              aria-label={`Зображення ${i + 1}`}
+              aria-label={t('gallery.image', { n: i + 1 })}
               aria-current={i === safeIndex}
               className={`aspect-square w-16 shrink-0 overflow-hidden rounded-md border-2 transition ${
                 i === safeIndex

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 // Shared [<] [input] [>] control. Accepts min 0, max = stock; commits clamped
 // values via onChange. Local input state lets the user type freely before commit.
@@ -13,6 +14,7 @@ export function QuantityStepper({
   onChange: (quantity: number) => void
   disabled?: boolean
 }) {
+  const { t } = useTranslation('cart')
   const [draft, setDraft] = useState(String(value))
   // `shown` drives the button disabled-state; `latest` is the authoritative
   // quantity used for +/- so rapid clicks accumulate instead of all reading the
@@ -53,7 +55,7 @@ export function QuantityStepper({
         type="button"
         onClick={() => step(-1)}
         disabled={disabled || shown <= 0}
-        aria-label="Зменшити кількість"
+        aria-label={t('quantity.decrease')}
         className="px-2 py-1 text-gray-600 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40"
       >
         –
@@ -69,14 +71,14 @@ export function QuantityStepper({
         onKeyDown={(e) => {
           if (e.key === 'Enter') (e.target as HTMLInputElement).blur()
         }}
-        aria-label="Кількість"
+        aria-label={t('quantity.label')}
         className="w-12 border-x border-gray-300 py-1 text-center text-sm text-gray-900 focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
       />
       <button
         type="button"
         onClick={() => step(1)}
         disabled={disabled || shown >= max}
-        aria-label="Збільшити кількість"
+        aria-label={t('quantity.increase')}
         className="px-2 py-1 text-gray-600 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40"
       >
         +

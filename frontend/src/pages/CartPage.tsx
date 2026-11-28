@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { Link, Navigate } from 'react-router-dom'
 import { productImageUrl } from '../api/http'
 import { useCart } from '../hooks/useCart'
@@ -6,6 +7,7 @@ import { effectivePrice, formatPrice } from '../lib/format'
 import { QuantityStepper } from '../components/QuantityStepper'
 
 export function CartPage() {
+  const { t } = useTranslation('cart')
   const isStaff = useIsStaff()
   const { items, totalQuantity, totalPrice, updateQuantity, removeItem, isLoading } =
     useCart()
@@ -19,20 +21,20 @@ export function CartPage() {
 
   return (
     <div className="mx-auto max-w-4xl p-6">
-      <h1 className="mb-6 text-2xl font-bold text-gray-900">Кошик</h1>
+      <h1 className="mb-6 text-2xl font-bold text-gray-900">{t('page.title')}</h1>
 
       {isLoading ? (
         <div className="rounded-lg border border-gray-200 p-8 text-center">
-          <p className="text-gray-500">Завантаження кошика…</p>
+          <p className="text-gray-500">{t('page.loading')}</p>
         </div>
       ) : activeItems.length === 0 ? (
         <div className="rounded-lg border border-gray-200 p-8 text-center">
-          <p className="text-gray-500">Кошик порожній.</p>
+          <p className="text-gray-500">{t('drawer.empty')}</p>
           <Link
             to="/"
             className="mt-4 inline-block text-sm font-medium text-gray-700 hover:text-gray-900"
           >
-            ← Повернутися до магазину
+            {t('page.backToShop')}
           </Link>
         </div>
       ) : (
@@ -41,10 +43,10 @@ export function CartPage() {
             <table className="w-full text-sm">
               <thead className="border-b border-gray-200 bg-gray-50 text-left text-xs uppercase tracking-wide text-gray-500">
                 <tr>
-                  <th className="px-4 py-3 font-medium">Товар</th>
-                  <th className="px-4 py-3 font-medium">Ціна</th>
-                  <th className="px-4 py-3 font-medium">Кількість</th>
-                  <th className="px-4 py-3 text-right font-medium">Сума</th>
+                  <th className="px-4 py-3 font-medium">{t('page.product')}</th>
+                  <th className="px-4 py-3 font-medium">{t('page.price')}</th>
+                  <th className="px-4 py-3 font-medium">{t('quantity.label')}</th>
+                  <th className="px-4 py-3 text-right font-medium">{t('page.lineTotal')}</th>
                   <th className="px-4 py-3" />
                 </tr>
               </thead>
@@ -90,7 +92,7 @@ export function CartPage() {
                         <button
                           type="button"
                           onClick={() => removeItem(item.id)}
-                          aria-label="Видалити товар"
+                          aria-label={t('removeItem')}
                           className="rounded p-1 text-gray-400 transition hover:bg-gray-100 hover:text-red-600"
                         >
                           <svg className="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -107,7 +109,7 @@ export function CartPage() {
 
           <div className="mt-6 flex flex-col items-end gap-4">
             <div className="flex items-baseline gap-3">
-              <span className="text-sm text-gray-500">Разом ({totalQuantity})</span>
+              <span className="text-sm text-gray-500">{t('page.totalWithCount', { count: totalQuantity })}</span>
               <span className="text-2xl font-bold text-gray-900">
                 {formatPrice(totalPrice)}
               </span>
@@ -116,7 +118,7 @@ export function CartPage() {
               to="/checkout"
               className="rounded-md bg-brand px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark"
             >
-              Оформити замовлення
+              {t('page.checkout')}
             </Link>
           </div>
         </>

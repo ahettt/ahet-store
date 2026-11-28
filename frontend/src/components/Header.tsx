@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import { useCartUI } from '../hooks/useCartUI'
@@ -5,9 +6,11 @@ import { useCart } from '../hooks/useCart'
 import { useIsStaff } from '../hooks/useIsStaff'
 import { useTheme } from '../hooks/useTheme'
 import { useWishlist } from '../hooks/useWishlist'
+import { LanguageSwitch } from './LanguageSwitch'
 import { SearchBar } from './SearchBar'
 
 export function Header() {
+  const { t } = useTranslation()
   const { totalQuantity } = useCart()
   const { openDrawer } = useCartUI()
   const { user } = useAuth()
@@ -50,7 +53,7 @@ export function Header() {
               <circle cx="20" cy="21" r="1" />
               <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
             </svg>
-            <span><span className="hidden sm:inline">Кошик </span>({totalQuantity})</span>
+            <span><span className="hidden sm:inline">{t('header.cart')} </span>({totalQuantity})</span>
           </button>
         )}
 
@@ -72,7 +75,7 @@ export function Header() {
             >
               <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
             </svg>
-            <span><span className="hidden sm:inline">Обране</span>{wishlistCount > 0 ? ` (${wishlistCount})` : ''}</span>
+            <span><span className="hidden sm:inline">{t('header.wishlist')}</span>{wishlistCount > 0 ? ` (${wishlistCount})` : ''}</span>
           </Link>
         )}
 
@@ -82,7 +85,7 @@ export function Header() {
             to="/support/admin"
             className="inline-flex shrink-0 items-center gap-2 rounded-md bg-gray-900 px-3 py-2 text-sm font-semibold text-white transition hover:bg-gray-700"
           >
-            Панель підтримки
+            {t('header.supportPanel')}
           </Link>
         )}
 
@@ -90,12 +93,14 @@ export function Header() {
         <button
           type="button"
           onClick={toggleTheme}
-          aria-label={theme === 'dark' ? 'Увімкнути світлу тему' : 'Увімкнути темну тему'}
-          title={theme === 'dark' ? 'Світла тема' : 'Темна тема'}
+          aria-label={theme === 'dark' ? t('header.themeToLight') : t('header.themeToDark')}
+          title={theme === 'dark' ? t('header.themeLight') : t('header.themeDark')}
           className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-gray-600 transition hover:bg-brand-light hover:text-brand"
         >
           {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
         </button>
+
+        <LanguageSwitch />
 
         {/* Auth state */}
         {user ? (
@@ -123,7 +128,7 @@ export function Header() {
             to="/login"
             className="shrink-0 rounded-md px-3 py-2 text-sm font-medium text-gray-700 transition hover:bg-brand-light hover:text-brand"
           >
-            Увійти
+            {t('header.signIn')}
           </Link>
         )}
       </div>

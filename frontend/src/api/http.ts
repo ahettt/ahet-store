@@ -7,6 +7,7 @@ import {
 } from '../lib/authToken';
 import { getImpersonationToken, stopImpersonation } from '../lib/impersonation';
 import { getSessionId } from '../lib/session';
+import { currentLanguage } from '../i18n';
 
 // Single source of truth for the backend origin. Overridable at build time via
 // VITE_API_URL (set it to the API's public origin for production builds).
@@ -21,6 +22,8 @@ axios.defaults.baseURL = API_BASE_URL;
 // logged in) to every request.
 axios.interceptors.request.use((config) => {
   config.headers.set('X-Session-Id', getSessionId());
+  // The API answers error messages in the same language as the UI.
+  config.headers.set('Accept-Language', currentLanguage());
   // While impersonating, the scoped storefront token wins so the app runs as
   // the customer; otherwise use the staff/customer's own access token.
   const token = getImpersonationToken() ?? getAccessToken();

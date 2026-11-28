@@ -1,15 +1,19 @@
-const FLOW: { key: string; label: string }[] = [
-  { key: 'new', label: 'Нове' },
-  { key: 'processing', label: 'Обробка' },
-  { key: 'shipped', label: 'Відправлено' },
-  { key: 'delivered', label: 'Доставлено' },
+import { useTranslation } from 'react-i18next'
+
+// Labels live in account:orders.status.<key>.
+const FLOW: { key: string }[] = [
+  { key: 'new' },
+  { key: 'processing' },
+  { key: 'shipped' },
+  { key: 'delivered' },
 ]
 
 export function StatusStepper({ status }: { status: string }) {
+  const { t } = useTranslation('account')
   if (status === 'cancelled') {
     return (
       <span className="inline-flex w-fit items-center rounded-full bg-red-50 px-3 py-1 text-sm font-medium text-red-700">
-        Скасовано
+        {t('orders.status.cancelled')}
       </span>
     )
   }
@@ -43,7 +47,7 @@ export function StatusStepper({ status }: { status: string }) {
                   active ? 'font-semibold text-gray-900' : 'text-gray-500'
                 }`}
               >
-                {stage.label}
+                {t(`orders.status.${stage.key}`)}
               </span>
             </div>
             {i < FLOW.length - 1 && (

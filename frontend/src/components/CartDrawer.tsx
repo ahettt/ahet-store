@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import type { CartItemOut } from '../api/generated/onlineStoreAPI.schemas'
 import { productImageUrl } from '../api/http'
@@ -8,6 +9,7 @@ import { effectivePrice, formatPrice } from '../lib/format'
 import { QuantityStepper } from './QuantityStepper'
 
 export function CartDrawer() {
+  const { t } = useTranslation('cart')
   const { isDrawerOpen, closeDrawer } = useCartUI()
   const { items, totalQuantity, totalPrice, updateQuantity, removeItem } = useCart()
 
@@ -26,17 +28,17 @@ export function CartDrawer() {
     // interactive while the cart is open (browse + add items; the drawer updates
     // live via the shared cart cache). Closes only via the X button (or Escape).
     <aside
-      aria-label="Кошик"
+      aria-label={t('drawer.title')}
       className={`fixed right-0 top-0 z-[100] flex h-full w-full max-w-md flex-col border-l border-gray-200 bg-white shadow-xl transition-transform duration-300 ${
         isDrawerOpen ? 'translate-x-0' : 'pointer-events-none translate-x-full'
       }`}
     >
         <div className="flex items-center justify-between border-b border-gray-200 px-5 py-4">
-          <h2 className="text-lg font-semibold text-gray-900">Кошик</h2>
+          <h2 className="text-lg font-semibold text-gray-900">{t('drawer.title')}</h2>
           <button
             type="button"
             onClick={closeDrawer}
-            aria-label="Закрити"
+            aria-label={t('common:close')}
             className="rounded p-1 text-gray-400 transition hover:bg-gray-100 hover:text-gray-900"
           >
             <svg className="h-5 w-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -47,7 +49,7 @@ export function CartDrawer() {
 
         <div className="flex-1 overflow-y-auto">
           {items.length === 0 ? (
-            <p className="p-5 text-sm text-gray-500">Кошик порожній.</p>
+            <p className="p-5 text-sm text-gray-500">{t('drawer.empty')}</p>
           ) : (
             <ul className="divide-y divide-gray-100">
               {items.map((item) => (
@@ -64,7 +66,7 @@ export function CartDrawer() {
 
         <div className="border-t border-gray-200 p-5">
           <div className="mb-4 flex items-baseline justify-between">
-            <span className="text-sm text-gray-500">Разом</span>
+            <span className="text-sm text-gray-500">{t('total')}</span>
             <span className="text-lg font-bold text-gray-900">
               {formatPrice(totalPrice)}
             </span>
@@ -79,7 +81,7 @@ export function CartDrawer() {
                 : 'bg-brand hover:bg-brand-dark'
             }`}
           >
-            Перейти до оформлення замовлення
+            {t('drawer.checkout')}
           </Link>
         </div>
     </aside>
@@ -95,6 +97,7 @@ function CartDrawerItem({
   onQuantity: (quantity: number) => void
   onRemove: () => void
 }) {
+  const { t } = useTranslation('cart')
   const imageUrl = productImageUrl(item.product.image)
   const lineTotal = effectivePrice(item.product) * item.quantity
   const isZero = item.quantity === 0
@@ -115,7 +118,7 @@ function CartDrawerItem({
           <button
             type="button"
             onClick={onRemove}
-            aria-label="Видалити товар"
+            aria-label={t('removeItem')}
             className="shrink-0 rounded p-1 text-gray-400 transition hover:bg-gray-100 hover:text-red-600"
           >
             <svg className="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">

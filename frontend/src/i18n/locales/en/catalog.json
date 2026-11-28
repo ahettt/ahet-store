@@ -1,0 +1,80 @@
+{
+  "allProducts": "All products",
+  "loadingProducts": "Loading products…",
+  "loadError": "Could not load products: {{error}}",
+  "noPriceMatches": "No products in this price range.",
+  "noProductsYet": "No products yet.",
+  "emptyCategory": "No products in this category.",
+  "sort": {
+    "label": "Sort by",
+    "newest": "Newest first",
+    "popular": "Most popular",
+    "priceAsc": "Price: low to high",
+    "priceDesc": "Price: high to low",
+    "discount": "Biggest discount"
+  },
+  "priceFilter": {
+    "title": "Price, ₴",
+    "reset": "Reset",
+    "from": "from",
+    "fromLabel": "Minimum price",
+    "to": "to",
+    "toLabel": "Maximum price",
+    "apply": "Apply"
+  },
+  "search": {
+    "title": "Search results for “{{query}}”",
+    "searching": "Searching…",
+    "found_one": "{{count}} product found",
+    "found_other": "{{count}} products found",
+    "error": "Search failed.",
+    "empty": "Nothing found."
+  },
+  "searchBar": {
+    "placeholder": "Search products…",
+    "label": "Search products",
+    "submit": "Search",
+    "recent": "Recent",
+    "suggestions": "Suggestions",
+    "category": "category"
+  },
+  "card": {
+    "new": "New",
+    "saving": "You save {{amount}}",
+    "bonus_one": "+{{count}} bonus point",
+    "bonus_other": "+{{count}} bonus points",
+    "added": "In cart ✓",
+    "buy": "Buy"
+  },
+  "stock": {
+    "in": "In stock",
+    "out": "Out of stock",
+    "low_one": "Only {{count}} left",
+    "low_other": "Only {{count}} left"
+  },
+  "gallery": {
+    "noImage": "No image",
+    "previous": "Previous image",
+    "next": "Next image",
+    "image": "Image {{n}}"
+  },
+  "wishlist": {
+    "signInFirst": "Please sign in to add items to your wishlist",
+    "remove": "Remove from wishlist",
+    "add": "Add to wishlist",
+    "inList": "In your wishlist",
+    "title": "My wishlist",
+    "loadError": "Could not load your wishlist.",
+    "empty": "Your wishlist is empty.",
+    "toCatalog": "Browse the catalog"
+  },
+  "product": {
+    "loading": "Loading product…",
+    "notFound": "Product not found.",
+    "description": "Description",
+    "added": "Added!",
+    "addToCart": "Add to cart",
+    "copyHint": "Click again to copy the product link.",
+    "copied": "Product link copied to the clipboard!"
+  }
+}

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useSupportChat } from '../hooks/useSupportChat'
 import { UserChatPanel } from './support/UserChatPanel'
 
@@ -17,6 +18,7 @@ function readOpen(): boolean {
 }
 
 export function SupportChatWidget() {
+  const { t } = useTranslation('account')
   const [open, setOpen] = useState(readOpen)
 
   useEffect(() => {
@@ -109,7 +111,7 @@ export function SupportChatWidget() {
         ref={launcherRef}
         type="button"
         onClick={() => setOpen((v) => !v)}
-        aria-label="Чат підтримки"
+        aria-label={t('supportChat.widgetLabel')}
         className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-brand text-white shadow-lg transition hover:bg-brand-dark"
       >
         {open ? (
@@ -138,11 +140,11 @@ export function SupportChatWidget() {
         >
           <div className="flex items-center gap-2 border-b border-brand-dark/30 bg-brand px-4 py-3 text-white">
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-sm font-bold">
-              А
+              A
             </span>
             <div>
-              <p className="text-sm font-semibold leading-tight">Підтримка ahetStore</p>
-              <p className="text-xs text-white/60">Зазвичай відповідаємо швидко</p>
+              <p className="text-sm font-semibold leading-tight">{t('supportChat.team')}</p>
+              <p className="text-xs text-white/60">{t('supportChat.widgetSubtitle')}</p>
             </div>
           </div>
           <UserChatPanel

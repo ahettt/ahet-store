@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
+import { useTranslation } from 'react-i18next'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { getProfile } from '../api/generated/accounts/accounts'
 import { getGetCartQueryKey } from '../api/generated/cart/cart'
@@ -29,6 +30,7 @@ const EMPTY: Form = {
 }
 
 export function CheckoutPage() {
+  const { t } = useTranslation('cart')
   const navigate = useNavigate()
   const queryClient = useQueryClient()
   const { items, totalQuantity, totalPrice, isLoading: cartLoading } = useCart()
@@ -92,9 +94,9 @@ export function CheckoutPage() {
   if (cartLoading) {
     return (
       <div className="mx-auto max-w-2xl p-6">
-        <h1 className="mb-4 text-2xl font-bold text-gray-900">Оформлення замовлення</h1>
+        <h1 className="mb-4 text-2xl font-bold text-gray-900">{t('checkout.title')}</h1>
         <div className="rounded-lg border border-gray-200 p-8 text-center">
-          <p className="text-gray-500">Завантаження кошика…</p>
+          <p className="text-gray-500">{t('page.loading')}</p>
         </div>
       </div>
     )
@@ -103,11 +105,11 @@ export function CheckoutPage() {
   if (totalQuantity === 0) {
     return (
       <div className="mx-auto max-w-2xl p-6">
-        <h1 className="mb-4 text-2xl font-bold text-gray-900">Оформлення замовлення</h1>
+        <h1 className="mb-4 text-2xl font-bold text-gray-900">{t('checkout.title')}</h1>
         <div className="rounded-lg border border-gray-200 p-8 text-center">
-          <p className="text-gray-500">Кошик порожній.</p>
+          <p className="text-gray-500">{t('drawer.empty')}</p>
           <Link to="/" className="mt-4 inline-block text-sm font-medium text-gray-700 hover:text-gray-900">
-            ← Повернутися до магазину
+            {t('page.backToShop')}
           </Link>
         </div>
       </div>
@@ -125,26 +127,26 @@ export function CheckoutPage() {
         navigate(`/order-success/${response.data.id}`)
       })
       .catch(() => {
-        setError('Не вдалося оформити замовлення. Спробуйте ще раз.')
+        setError(t('checkout.error'))
       })
   }
 
   return (
     <form onSubmit={handleSubmit} className="mx-auto max-w-6xl p-6">
-      <h1 className="mb-6 text-2xl font-bold text-gray-900">Оформлення замовлення</h1>
+      <h1 className="mb-6 text-2xl font-bold text-gray-900">{t('checkout.title')}</h1>
 
       <div className="grid gap-8 lg:grid-cols-3">
         {/* Left — form */}
         <div className="flex flex-col gap-8 lg:col-span-2">
           <fieldset className="rounded-lg border border-gray-200 p-5">
             <legend className="px-2 text-sm font-semibold text-gray-900">
-              Контактна інформація
+              {t('checkout.contact')}
             </legend>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Ім'я" required value={form.first_name} onChange={set('first_name')} />
-              <Field label="Прізвище" required value={form.last_name} onChange={set('last_name')} />
+              <Field label={t('checkout.firstName')} required value={form.first_name} onChange={set('first_name')} />
+              <Field label={t('checkout.lastName')} required value={form.last_name} onChange={set('last_name')} />
               <Field
-                label="Телефон"
+                label={t('checkout.phone')}
                 type="tel"
                 required
                 pattern="^\+?[0-9\s\-()]{10,}$"
@@ -164,11 +166,11 @@ export function CheckoutPage() {
           </fieldset>
 
           <fieldset className="rounded-lg border border-gray-200 p-5">
-            <legend className="px-2 text-sm font-semibold text-gray-900">Доставка</legend>
+            <legend className="px-2 text-sm font-semibold text-gray-900">{t('checkout.delivery')}</legend>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Місто" required value={form.city} onChange={set('city')} />
+              <Field label={t('checkout.city')} required value={form.city} onChange={set('city')} />
               <Field
-                label="Відділення пошти / Адреса"
+                label={t('checkout.address')}
                 required
                 value={form.address}
                 onChange={set('address')}
@@ -180,7 +182,7 @@ export function CheckoutPage() {
         {/* Right — order summary */}
         <aside className="lg:col-span-1">
           <div className="sticky top-24 rounded-lg border border-gray-200 p-5">
-            <h2 className="mb-4 text-lg font-semibold text-gray-900">Ваше замовлення</h2>
+            <h2 className="mb-4 text-lg font-semibold text-gray-900">{t('checkout.yourOrder')}</h2>
             <ul className="mb-4 flex flex-col gap-3">
               {activeItems.map((item) => {
                 const imageUrl = productImageUrl(item.product.image)
@@ -209,10 +211,10 @@ export function CheckoutPage() {
             {canUseBonuses && (
               <div className="mb-4 rounded-md border border-amber-200 bg-amber-50 p-3">
                 <p className="text-sm font-semibold text-amber-800">
-                  Використати бонуси
+                  {t('checkout.useBonuses')}
                 </p>
                 <p className="mt-0.5 text-xs text-amber-700">
-                  Ваш баланс: {balance} · Можна списати до {maxApplicable}
+                  {t('checkout.bonusBalance', { balance, max: maxApplicable })}
                 </p>
                 <button
                   type="button"
@@ -224,8 +226,8 @@ export function CheckoutPage() {
                   }`}
                 >
                   {applyBonuses
-                    ? 'Скасувати'
-                    : `Списати ${maxApplicable} бонусів`}
+                    ? t('common:cancel')
+                    : t('checkout.applyBonuses', { count: maxApplicable })}
                 </button>
               </div>
             )}
@@ -233,25 +235,24 @@ export function CheckoutPage() {
             {/* Upsell hint */}
             {subtotal < 500 && (
               <p className="mb-4 rounded-md bg-gray-50 px-3 py-2 text-xs text-gray-500">
-                Додайте товарів ще на {formatPrice(String(500 - subtotal))}, щоб
-                мати можливість оплатити бонусами до 75% вартості!
+                {t('checkout.upsell', { amount: formatPrice(String(500 - subtotal)) })}
               </p>
             )}
 
             {/* Price breakdown */}
             <div className="mb-4 border-t border-gray-100 pt-4 text-sm">
               <div className="flex items-baseline justify-between py-0.5">
-                <span className="text-gray-500">Сума</span>
+                <span className="text-gray-500">{t('subtotal')}</span>
                 <span className="text-gray-900">{formatPrice(String(subtotal))}</span>
               </div>
               {appliedBonuses > 0 && (
                 <div className="flex items-baseline justify-between py-0.5 text-amber-700">
-                  <span>Оплачено бонусами</span>
-                  <span>−{appliedBonuses} грн</span>
+                  <span>{t('paidWithBonuses')}</span>
+                  <span>−{formatPrice(String(appliedBonuses))}</span>
                 </div>
               )}
               <div className="mt-1 flex items-baseline justify-between border-t border-gray-100 pt-2">
-                <span className="font-medium text-gray-700">До сплати</span>
+                <span className="font-medium text-gray-700">{t('due')}</span>
                 <span className="text-xl font-bold text-gray-900">
                   {formatPrice(String(dueTotal))}
                 </span>
@@ -261,14 +262,14 @@ export function CheckoutPage() {
             {/* Earned preview — bonuses aren't earned on an order that spends them */}
             {appliedBonuses > 0 ? (
               <p className="mb-4 text-xs text-gray-500">
-                За замовлення з оплатою бонусами нові бонуси не нараховуються.
+                {t('checkout.noEarnWithBonuses')}
               </p>
             ) : (
               earnPreview > 0 && (
                 <p className="mb-4 text-xs text-gray-500">
-                  За це замовлення ви отримаєте:{' '}
+                  {t('checkout.earnPreview')}{' '}
                   <span className="font-semibold text-amber-600">
-                    +{earnPreview} бонусів
+                    {t('common:bonusPlus', { count: earnPreview })}
                   </span>
                 </p>
               )
@@ -284,7 +285,7 @@ export function CheckoutPage() {
               {checkout.isPending && (
                 <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
               )}
-              {checkout.isPending ? 'Обробка…' : 'Підтвердити замовлення'}
+              {checkout.isPending ? t('checkout.processing') : t('checkout.submit')}
             </button>
           </div>
         </aside>

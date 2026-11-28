@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
+import { useTranslation } from 'react-i18next'
 import {
   getListMacrosQueryKey,
   useCreateMacro,
@@ -12,6 +13,7 @@ import type { MacroOut } from '../../api/generated/onlineStoreAPI.schemas'
 // CRUD for reply templates. Content may contain {first_name}, {last_name},
 // {username} — resolved server-side when inserted into a specific chat.
 export function MacrosTab() {
+  const { t } = useTranslation('support')
   const queryClient = useQueryClient()
   const invalidate = () =>
     queryClient.invalidateQueries({ queryKey: getListMacrosQueryKey() })
@@ -35,18 +37,18 @@ export function MacrosTab() {
     <div className="grid gap-6 md:grid-cols-2">
       {/* Create */}
       <div className="rounded-lg border border-gray-200 p-4">
-        <h3 className="mb-3 text-sm font-semibold text-gray-900">Новий макрос</h3>
+        <h3 className="mb-3 text-sm font-semibold text-gray-900">{t('macros.newMacro')}</h3>
         <input
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder="Назва"
+          placeholder={t('macros.titlePlaceholder')}
           className="mb-2 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-500 focus:outline-none"
         />
         <textarea
           value={content}
           onChange={(e) => setContent(e.target.value)}
           rows={4}
-          placeholder="Текст. Змінні: {first_name}, {username}"
+          placeholder={t('macros.contentPlaceholder')}
           className="mb-2 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-500 focus:outline-none"
         />
         <button
@@ -55,16 +57,16 @@ export function MacrosTab() {
           disabled={!title.trim() || !content.trim() || create.isPending}
           className="rounded-md bg-gray-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-gray-700 disabled:opacity-60"
         >
-          Додати
+          {t('macros.add')}
         </button>
       </div>
 
       {/* List */}
       <div>
         {isLoading ? (
-          <p className="text-sm text-gray-400">Завантаження…</p>
+          <p className="text-sm text-gray-400">{t('loading')}</p>
         ) : macros.length === 0 ? (
-          <p className="text-sm text-gray-400">Ще немає макросів</p>
+          <p className="text-sm text-gray-400">{t('macros.empty')}</p>
         ) : (
           <ul className="flex flex-col gap-3">
             {macros.map((m) => (
@@ -86,6 +88,7 @@ function MacroRow({
   onChanged: () => void
   onDelete: () => void
 }) {
+  const { t } = useTranslation('support')
   const [editing, setEditing] = useState(false)
   const [title, setTitle] = useState(macro.title)
   const [content, setContent] = useState(macro.content)
@@ -111,10 +114,10 @@ function MacroRow({
             onClick={() => update.mutate({ macroId: macro.id, data: { title, content } })}
             className="rounded-md bg-gray-900 px-3 py-1 text-xs font-semibold text-white hover:bg-gray-700"
           >
-            Зберегти
+            {t('macros.save')}
           </button>
           <button type="button" onClick={() => setEditing(false)} className="text-xs text-gray-500">
-            Скасувати
+            {t('macros.cancel')}
           </button>
         </div>
       </li>
@@ -127,10 +130,10 @@ function MacroRow({
         <p className="text-sm font-semibold text-gray-900">{macro.title}</p>
         <div className="flex shrink-0 gap-2 text-xs">
           <button type="button" onClick={() => setEditing(true)} className="text-gray-500 hover:text-gray-900">
-            Змінити
+            {t('macros.edit')}
           </button>
           <button type="button" onClick={onDelete} className="text-red-600 hover:text-red-800">
-            Видалити
+            {t('macros.delete')}
           </button>
         </div>
       </div>

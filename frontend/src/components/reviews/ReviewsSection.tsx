@@ -1,3 +1,4 @@
+import { Trans, useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { useGetMyReviews } from '../../api/generated/accounts/accounts'
 import { useGetProductReviews } from '../../api/generated/reviews/reviews'
@@ -18,6 +19,7 @@ export function ReviewsSection({
   averageRating: number
   reviewsCount: number
 }) {
+  const { t } = useTranslation('reviews')
   const { user } = useAuth()
   const isStaff = useIsStaff()
   const { data } = useGetProductReviews(productId)
@@ -29,30 +31,33 @@ export function ReviewsSection({
 
   return (
     <section className="mt-10 border-t border-gray-100 pt-8">
-      <h2 className="text-xl font-bold text-gray-900">Відгуки покупців</h2>
+      <h2 className="text-xl font-bold text-gray-900">{t('title')}</h2>
 
       <div className="mt-2 flex items-center gap-3">
         <StarRating value={averageRating} size={22} />
         <span className="text-lg font-semibold text-gray-900">
           {averageRating.toFixed(1)}
         </span>
-        <span className="text-sm text-gray-500">{reviewsCount} відгуків</span>
+        <span className="text-sm text-gray-500">{t('count', { count: reviewsCount })}</span>
       </div>
 
       <div className="mt-6">
         {isStaff ? (
           // Staff don't author reviews — they answer them via the reply action.
           <p className="rounded-lg border border-gray-200 bg-gray-50 p-4 text-sm text-gray-500">
-            Ви можете відповідати на відгуки як представник підтримки.
+            {t('staffHint')}
           </p>
         ) : user ? (
           <ReviewForm productId={productId} slug={slug} existing={myReview} />
         ) : (
           <p className="rounded-lg border border-gray-200 p-4 text-sm text-gray-500">
-            <Link to="/login" className="font-medium text-gray-900 hover:underline">
-              Увійдіть
-            </Link>
-            , щоб залишити відгук.
+            <Trans
+              t={t}
+              i18nKey="signInToReview"
+              components={{
+                link: <Link to="/login" className="font-medium text-gray-900 hover:underline" />,
+              }}
+            />
           </p>
         )}
       </div>
@@ -60,7 +65,7 @@ export function ReviewsSection({
       <div className="mt-4">
         {reviews.length === 0 ? (
           <p className="py-6 text-sm text-gray-500">
-            Ще немає відгуків. Будьте першим!
+            {t('empty')}
           </p>
         ) : (
           reviews.map((review) => (

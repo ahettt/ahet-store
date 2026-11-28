@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import type { ProductOut } from '../api/generated/onlineStoreAPI.schemas'
 import { useCart } from '../hooks/useCart'
 import { useIsStaff } from '../hooks/useIsStaff'
-import { formatPrice, reviewsPlural } from '../lib/format'
+import { formatPrice } from '../lib/format'
 import { ProductImageCarousel } from './ProductImageCarousel'
 import { WishlistButton } from './WishlistButton'
 
@@ -16,6 +17,7 @@ export function ProductCard({
   // cut off — use a subtle, non-overflowing hover instead.
   noZoom?: boolean
 }) {
+  const { t } = useTranslation('catalog')
   const isStaff = useIsStaff()
   // Prefer the gallery; fall back to the legacy single image for safety.
   const galleryImages =
@@ -47,10 +49,10 @@ export function ProductCard({
         className="absolute right-2 top-2 z-20"
       />
 
-      {/* "Новинка" — card-level overlay so it sits above the image slider */}
+      {/* "New" badge — card-level overlay so it sits above the image slider */}
       {product.is_new && (
         <span className="absolute left-2 top-2 z-20 rounded bg-emerald-500 px-2 py-1 text-xs font-semibold uppercase tracking-wide text-white">
-          Новинка
+          {t('card.new')}
         </span>
       )}
 
@@ -79,7 +81,7 @@ export function ProductCard({
               {product.average_rating.toFixed(1)}
             </span>
             <span className="text-gray-400">
-              ({product.reviews_count} {reviewsPlural(product.reviews_count)})
+              ({t('reviews:count', { count: product.reviews_count })})
             </span>
           </div>
         )}
@@ -100,7 +102,7 @@ export function ProductCard({
                 {formatPrice(product.discount_price!)}
               </span>
               <span className="mt-0.5 text-xs font-semibold text-green-600">
-                Економія: {formatPrice(String(saving))}
+                {t('card.saving', { amount: formatPrice(String(saving)) })}
               </span>
             </div>
           ) : (
@@ -112,7 +114,7 @@ export function ProductCard({
           {/* Bonus indicator (loyalty is hidden from staff) */}
           {!isStaff && (
             <div className="mt-2 inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700">
-              <CoinIcon />+{product.bonus_amount} бонусів
+              <CoinIcon />{t('card.bonus', { count: product.bonus_amount })}
             </div>
           )}
         </div>
@@ -131,6 +133,7 @@ function BuyButton({
   productId: number
   disabled: boolean
 }) {
+  const { t } = useTranslation('catalog')
   const { addToCart } = useCart()
   const [added, setAdded] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -160,7 +163,7 @@ function BuyButton({
         disabled
         className="mt-3 w-full cursor-not-allowed rounded-md bg-gray-200 px-4 py-2 text-sm font-semibold text-gray-500"
       >
-        Немає в наявності
+        {t('stock.out')}
       </button>
     )
   }
@@ -174,7 +177,7 @@ function BuyButton({
         added ? 'bg-green-600' : 'bg-brand hover:bg-brand-dark'
       }`}
     >
-      {added ? 'У кошику! ✓' : 'Купити'}
+      {added ? t('card.added') : t('card.buy')}
     </button>
   )
 }
@@ -200,17 +203,18 @@ const LOW_STOCK_THRESHOLD = 5
 
 // Traffic-light availability: green (in stock) · yellow (running low) · red (out).
 function StockIndicator({ stock }: { stock: number }) {
+  const { t } = useTranslation('catalog')
   let color: string
   let label: string
   if (stock <= 0) {
     color = 'bg-red-500'
-    label = 'Немає в наявності'
+    label = t('stock.out')
   } else if (stock <= LOW_STOCK_THRESHOLD) {
     color = 'bg-amber-400'
-    label = `Закінчується (${stock} шт)`
+    label = t('stock.low', { count: stock })
   } else {
     color = 'bg-green-500'
-    label = 'В наявності'
+    label = t('stock.in')
   }
   return (
     <div className="flex items-center gap-1.5 text-xs text-gray-600">

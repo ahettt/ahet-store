@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router-dom'
 import {
   getLoginChallenge,
@@ -15,6 +16,7 @@ type Pending = {
 }
 
 export function LoginPage() {
+  const { t } = useTranslation('auth')
   const navigate = useNavigate()
   const { login } = useAuth()
 
@@ -48,7 +50,7 @@ export function LoginPage() {
     try {
       await submitLogin({ email: account.email, password: DEMO_PASSWORD })
     } catch {
-      setError('Не вдалося увійти в демо-акаунт')
+      setError(t('login.demoFailed'))
     } finally {
       setBusy(false)
     }
@@ -61,7 +63,7 @@ export function LoginPage() {
     try {
       await submitLogin()
     } catch {
-      setError('Невірний email або пароль')
+      setError(t('login.invalidCredentials'))
     } finally {
       setBusy(false)
     }
@@ -88,10 +90,10 @@ export function LoginPage() {
 
   return (
     <div className="mx-auto max-w-md p-6">
-      <h1 className="mb-6 text-2xl font-bold text-gray-900">Вхід</h1>
+      <h1 className="mb-6 text-2xl font-bold text-gray-900">{t('login.title')}</h1>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <label className="flex flex-col gap-1">
-          <span className="text-xs font-medium text-gray-500">Email</span>
+          <span className="text-xs font-medium text-gray-500">{t('login.email')}</span>
           <input
             type="email"
             required
@@ -101,7 +103,7 @@ export function LoginPage() {
           />
         </label>
         <label className="flex flex-col gap-1">
-          <span className="text-xs font-medium text-gray-500">Пароль</span>
+          <span className="text-xs font-medium text-gray-500">{t('login.password')}</span>
           <PasswordInput
             required
             autoComplete="current-password"
@@ -115,7 +117,7 @@ export function LoginPage() {
             to="/forgot-password"
             className="text-xs font-medium text-gray-500 transition hover:text-brand"
           >
-            Забули пароль?
+            {t('login.forgotPassword')}
           </Link>
         </div>
 
@@ -126,7 +128,7 @@ export function LoginPage() {
           disabled={busy}
           className="rounded-md bg-brand px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark disabled:opacity-60"
         >
-          {busy ? 'Вхід…' : 'Увійти'}
+          {busy ? t('login.submitting') : t('login.submit')}
         </button>
       </form>
 
@@ -136,9 +138,9 @@ export function LoginPage() {
       </div>
 
       <p className="mt-4 text-sm text-gray-500">
-        Немає акаунта?{' '}
+        {t('login.noAccount')}{' '}
         <Link to="/register" className="font-medium text-gray-900 hover:underline">
-          Зареєструватися
+          {t('login.register')}
         </Link>
       </p>
 
@@ -149,12 +151,13 @@ export function LoginPage() {
 
 const DEMO_PASSWORD = 'demo2026'
 
-type DemoAccount = { email: string; label: string; hint: string }
+// `role` keys into auth:login.demo.roles.<role>.{label,hint}.
+type DemoAccount = { email: string; role: 'customer' | 'operator' | 'owner' }
 
 const DEMO_ACCOUNTS: DemoAccount[] = [
-  { email: 'demo.customer@ahet.store', label: 'Покупець', hint: 'кошик, замовлення, бонуси' },
-  { email: 'demo.operator@ahet.store', label: 'Оператор', hint: 'черга тікетів, макроси' },
-  { email: 'demo.owner@ahet.store', label: 'Власник', hint: 'аналітика, журнал дій' },
+  { email: 'demo.customer@ahet.store', role: 'customer' },
+  { email: 'demo.operator@ahet.store', role: 'operator' },
+  { email: 'demo.owner@ahet.store', role: 'owner' },
 ]
 
 // A portfolio demo: let a visitor sign in as any role in one click, so they can
@@ -166,10 +169,11 @@ function DemoAccounts({
   onPick: (account: DemoAccount) => void
   disabled: boolean
 }) {
+  const { t } = useTranslation('auth')
   return (
     <div className="mt-6 rounded-xl border border-dashed border-gray-300 p-4">
       <p className="mb-3 text-center text-xs font-medium uppercase tracking-wide text-gray-400">
-        Демо-доступ — увійдіть одним кліком
+        {t('login.demo.title')}
       </p>
       <div className="flex flex-col gap-2">
         {DEMO_ACCOUNTS.map((account) => (
@@ -180,8 +184,8 @@ function DemoAccounts({
             onClick={() => onPick(account)}
             className="flex items-center justify-between gap-3 rounded-lg border border-gray-200 px-3 py-2 text-left transition hover:border-brand hover:bg-brand-light disabled:opacity-60"
           >
-            <span className="text-sm font-semibold text-gray-900">{account.label}</span>
-            <span className="truncate text-xs text-gray-500">{account.hint}</span>
+            <span className="text-sm font-semibold text-gray-900">{t(`login.demo.roles.${account.role}.label`)}</span>
+            <span className="truncate text-xs text-gray-500">{t(`login.demo.roles.${account.role}.hint`)}</span>
           </button>
         ))}
       </div>
@@ -190,10 +194,11 @@ function DemoAccounts({
 }
 
 function OrDivider() {
+  const { t } = useTranslation('auth')
   return (
     <div className="my-5 flex items-center gap-3 text-xs text-gray-400">
       <span className="h-px flex-1 bg-gray-200" />
-      або
+      {t('login.or')}
       <span className="h-px flex-1 bg-gray-200" />
     </div>
   )
@@ -206,6 +211,7 @@ function TelegramApprovalScreen({
   pending: Pending
   onCancel: () => void
 }) {
+  const { t } = useTranslation('auth')
   const navigate = useNavigate()
   const { applyAuthed } = useAuth()
   const [error, setError] = useState<string | null>(null)
@@ -224,14 +230,14 @@ function TelegramApprovalScreen({
       } catch {
         if (!active) return
         clearInterval(timer)
-        setError('Запит відхилено або протерміновано. Спробуйте ще раз.')
+        setError(t('telegram.rejected'))
       }
     }, 2000)
     return () => {
       active = false
       clearInterval(timer)
     }
-  }, [pending.challengeId, applyAuthed, navigate])
+  }, [pending.challengeId, applyAuthed, navigate, t])
 
   return (
     <div className="mx-auto max-w-md p-6 text-center">
@@ -240,11 +246,10 @@ function TelegramApprovalScreen({
           ✈️
         </div>
         <h1 className="text-xl font-bold text-gray-900">
-          Підтвердіть вхід у Telegram
+          {t('telegram.title')}
         </h1>
         <p className="mt-2 text-sm text-gray-500">
-          Ми надіслали запит у ваш Telegram. Переконайтесь, що число збігається,
-          і натисніть «Підтвердити».
+          {t('telegram.body')}
         </p>
 
         <div className="my-6">
@@ -258,7 +263,7 @@ function TelegramApprovalScreen({
         ) : (
           <div className="flex items-center justify-center gap-2 text-sm text-gray-500">
             <span className="h-4 w-4 animate-spin rounded-full border-2 border-gray-300 border-t-gray-700" />
-            Очікування підтвердження…
+            {t('telegram.waiting')}
           </div>
         )}
 
@@ -267,7 +272,7 @@ function TelegramApprovalScreen({
           onClick={onCancel}
           className="mt-6 text-sm font-medium text-gray-500 hover:text-gray-900"
         >
-          Скасувати
+          {t('common.cancel')}
         </button>
       </div>
     </div>
@@ -283,6 +288,7 @@ function EmailOtpScreen({
   onResend: () => Promise<void>
   onCancel: () => void
 }) {
+  const { t } = useTranslation('auth')
   const navigate = useNavigate()
   const { applyAuthed } = useAuth()
   const [code, setCode] = useState('')
@@ -300,7 +306,7 @@ function EmailOtpScreen({
         navigate('/')
       }
     } catch {
-      setError('Невірний або протермінований код')
+      setError(t('emailOtp.invalidCode'))
     } finally {
       setBusy(false)
     }
@@ -313,16 +319,15 @@ function EmailOtpScreen({
           ✉️
         </div>
         <h1 className="text-xl font-bold text-gray-900">
-          Введіть код підтвердження
+          {t('emailOtp.title')}
         </h1>
         <p className="mt-2 text-sm text-gray-500">
-          Ми надіслали 6-значний код на вашу електронну пошту. Введіть його нижче,
-          щоб завершити вхід.
+          {t('emailOtp.body')}
         </p>
 
         <form onSubmit={handleVerify} className="mt-6 flex flex-col items-center gap-4">
           <label className="text-xs font-medium text-gray-500" htmlFor="otp-input">
-            Код з email
+            {t('emailOtp.codeLabel')}
           </label>
           <input
             id="otp-input"
@@ -345,7 +350,7 @@ function EmailOtpScreen({
             disabled={busy || code.length < 6}
             className="w-full rounded-md bg-brand px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark disabled:opacity-60"
           >
-            {busy ? 'Перевірка…' : 'Підтвердити'}
+            {busy ? t('emailOtp.verifying') : t('emailOtp.confirm')}
           </button>
         </form>
 
@@ -354,11 +359,11 @@ function EmailOtpScreen({
             type="button"
             onClick={() => {
               setError(null)
-              onResend().catch(() => setError('Не вдалося надіслати код'))
+              onResend().catch(() => setError(t('emailOtp.resendFailed')))
             }}
             className="font-medium hover:text-gray-900"
           >
-            Надіслати код ще раз
+            {t('emailOtp.resend')}
           </button>
           <span>·</span>
           <button
@@ -366,7 +371,7 @@ function EmailOtpScreen({
             onClick={onCancel}
             className="font-medium hover:text-gray-900"
           >
-            Скасувати
+            {t('common.cancel')}
           </button>
         </div>
       </div>

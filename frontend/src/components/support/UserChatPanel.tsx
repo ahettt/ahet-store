@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import type { UserChatMessageOut } from '../../api/generated/onlineStoreAPI.schemas'
+import { IconThumbDown, IconThumbUp } from './icons'
 
 // Presentational chat body (message list + composer) shared by the floating
 // widget and the full-page dashboard view. Every staff message already arrives
@@ -25,6 +27,7 @@ export function UserChatPanel({
   onEnd?: () => Promise<unknown>
   ending?: boolean
 }) {
+  const { t } = useTranslation('support')
   const [text, setText] = useState('')
   const [confirmEnd, setConfirmEnd] = useState(false)
   const listRef = useRef<HTMLDivElement>(null)
@@ -59,14 +62,14 @@ export function UserChatPanel({
         <div className="flex items-center justify-end border-b border-gray-100 bg-white px-3 py-1.5">
           {confirmEnd ? (
             <div className="flex items-center gap-2 text-xs">
-              <span className="text-gray-500">Завершити чат?</span>
+              <span className="text-gray-500">{t('userChat.endConfirm')}</span>
               <button
                 type="button"
                 onClick={handleEnd}
                 disabled={ending}
                 className="font-semibold text-red-600 transition hover:underline disabled:opacity-50"
               >
-                Так
+                {t('userChat.yes')}
               </button>
               <button
                 type="button"
@@ -74,7 +77,7 @@ export function UserChatPanel({
                 disabled={ending}
                 className="text-gray-500 transition hover:underline"
               >
-                Скасувати
+                {t('userChat.cancel')}
               </button>
             </div>
           ) : (
@@ -83,7 +86,7 @@ export function UserChatPanel({
               onClick={() => setConfirmEnd(true)}
               className="text-xs font-medium text-gray-500 transition hover:text-gray-800"
             >
-              Завершити чат
+              {t('userChat.end')}
             </button>
           )}
         </div>
@@ -91,10 +94,10 @@ export function UserChatPanel({
 
       <div ref={listRef} className="flex-1 space-y-2 overflow-y-auto bg-gray-50 px-3 py-3">
         {isLoading ? (
-          <p className="mt-6 text-center text-sm text-gray-400">Завантаження…</p>
+          <p className="mt-6 text-center text-sm text-gray-400">{t('loading')}</p>
         ) : messages.length === 0 ? (
           <p className="mt-6 text-center text-sm text-gray-400">
-            Напишіть нам — ми на зв'язку!
+            {t('userChat.empty')}
           </p>
         ) : (
           messages.map((m) => {
@@ -132,23 +135,25 @@ export function UserChatPanel({
 
       {canRate && onRate && (
         <div className="flex items-center justify-between gap-2 border-t border-gray-100 bg-emerald-50 px-3 py-2">
-          <span className="text-sm text-emerald-800">Оцініть підтримку:</span>
+          <span className="text-sm text-emerald-800">{t('userChat.rate')}</span>
           <div className="flex gap-2">
             <button
               type="button"
               onClick={() => onRate(true).catch(() => {})}
-              aria-label="Добре"
-              className="rounded-full px-2 py-1 text-lg transition hover:bg-emerald-100"
+              aria-label={t('userChat.good')}
+              title={t('userChat.good')}
+              className="rounded-full p-2 text-emerald-700 transition hover:bg-emerald-100"
             >
-              👍
+              <IconThumbUp className="h-5 w-5" />
             </button>
             <button
               type="button"
               onClick={() => onRate(false).catch(() => {})}
-              aria-label="Погано"
-              className="rounded-full px-2 py-1 text-lg transition hover:bg-emerald-100"
+              aria-label={t('userChat.bad')}
+              title={t('userChat.bad')}
+              className="rounded-full p-2 text-emerald-700 transition hover:bg-emerald-100"
             >
-              👎
+              <IconThumbDown className="h-5 w-5" />
             </button>
           </div>
         </div>
@@ -164,14 +169,14 @@ export function UserChatPanel({
               send()
             }
           }}
-          placeholder="Ваше повідомлення…"
+          placeholder={t('userChat.placeholder')}
           className="min-w-0 flex-1 rounded-full border border-gray-300 px-4 py-2 text-sm text-gray-900 focus:border-gray-500 focus:outline-none"
         />
         <button
           type="button"
           onClick={send}
           disabled={!text.trim() || sending}
-          aria-label="Надіслати"
+          aria-label={t('userChat.send')}
           className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gray-900 text-white transition hover:bg-gray-700 disabled:cursor-not-allowed disabled:opacity-50"
         >
           <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

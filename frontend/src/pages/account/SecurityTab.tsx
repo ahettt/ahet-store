@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import {
   changePassword,
   logoutOtherSessions,
@@ -14,6 +15,7 @@ import { setTokens } from '../../lib/authToken'
 type Method = 'none' | 'telegram' | 'email'
 
 export function SecurityTab() {
+  const { t } = useTranslation('account')
   const { user, refreshUser } = useAuth()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -29,9 +31,9 @@ export function SecurityTab() {
       const res = await logoutOtherSessions()
       // Swap this session onto fresh tokens; all other devices are now logged out.
       setTokens(res.data.access, res.data.refresh)
-      setSessionMsg('Усі інші сеанси завершено ✓')
+      setSessionMsg(t('security.sessions.ended') + ' ✓')
     } catch {
-      setSessionMsg('Не вдалося завершити сеанси')
+      setSessionMsg(t('security.sessions.endFailed'))
     } finally {
       setEndingSessions(false)
     }
@@ -55,7 +57,7 @@ export function SecurityTab() {
       await set2faMethod({ method })
       await refreshUser()
     } catch {
-      setError('Не вдалося змінити метод.')
+      setError(t('security.methodFailed'))
     } finally {
       setBusy(false)
     }
@@ -83,41 +85,41 @@ export function SecurityTab() {
       }, 3000)
     } catch {
       setLinkingTelegram(false)
-      setError('Не вдалося почати підключення Telegram.')
+      setError(t('security.telegramLinkFailed'))
     }
   }
 
   return (
     <div>
-      <h2 className="text-lg font-semibold text-gray-900">Безпека & 2FA</h2>
+      <h2 className="text-lg font-semibold text-gray-900">{t('security.title')}</h2>
       <p className="mt-1 text-sm text-gray-500">
-        Оберіть, як підтверджувати вхід у ваш акаунт.
+        {t('security.intro')}
       </p>
 
       <div className="mt-5 flex flex-col gap-3">
         <MethodOption
           active={current === 'none'}
-          title="Без 2FA"
-          description="Вхід лише за паролем."
+          title={t('security.methods.none.title')}
+          description={t('security.methods.none.description')}
           disabled={busy}
           onSelect={() => applyMethod('none')}
         />
         <MethodOption
           active={current === 'telegram'}
-          title="Telegram"
+          title={t('security.methods.telegram.title')}
           description={
             telegramLinked
-              ? 'Підтвердження одним дотиком у Telegram.'
-              : 'Потрібно підключити Telegram (відкриється бот).'
+              ? t('security.methods.telegram.linked')
+              : t('security.methods.telegram.notLinked')
           }
           disabled={busy || linkingTelegram}
           onSelect={chooseTelegram}
-          note={linkingTelegram ? 'Очікування підключення…' : undefined}
+          note={linkingTelegram ? t('security.methods.telegram.linking') : undefined}
         />
         <MethodOption
           active={current === 'email'}
-          title="Email"
-          description={`6-значний код на ${user.email}.`}
+          title={t('security.methods.email.title')}
+          description={t('security.methods.email.description', { email: user.email })}
           disabled={busy}
           onSelect={() => applyMethod('email')}
         />
@@ -132,9 +134,9 @@ export function SecurityTab() {
 
       {/* Log out of every other device */}
       <div className="mt-8 border-t border-gray-100 pt-5">
-        <h3 className="text-sm font-semibold text-gray-900">Активні сеанси</h3>
+        <h3 className="text-sm font-semibold text-gray-900">{t('security.sessions.title')}</h3>
         <p className="mt-1 text-sm text-gray-500">
-          Вийти з акаунта на всіх інших пристроях (цей залишиться активним).
+          {t('security.sessions.hint')}
         </p>
         <button
           type="button"
@@ -142,7 +144,7 @@ export function SecurityTab() {
           disabled={endingSessions}
           className="mt-3 rounded-md border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 disabled:opacity-60"
         >
-          {endingSessions ? 'Завершення…' : 'Завершити всі інші сеанси'}
+          {endingSessions ? t('security.sessions.ending') : t('security.sessions.endAll')}
         </button>
         {sessionMsg && <span className="ml-3 text-sm text-green-600">{sessionMsg}</span>}
       </div>
@@ -151,6 +153,7 @@ export function SecurityTab() {
 }
 
 function ChangePasswordForm() {
+  const { t } = useTranslation('account')
   const [current, setCurrent] = useState('')
   const [next, setNext] = useState('')
   const [confirm, setConfirm] = useState('')
@@ -161,11 +164,11 @@ function ChangePasswordForm() {
     e.preventDefault()
     setMsg(null)
     if (next !== confirm) {
-      setMsg({ ok: false, text: 'Нові паролі не збігаються.' })
+      setMsg({ ok: false, text: t('security.password.mismatch') })
       return
     }
     if (next.length < 8) {
-      setMsg({ ok: false, text: 'Пароль має містити щонайменше 8 символів.' })
+      setMsg({ ok: false, text: t('security.password.tooShort') })
       return
     }
     setBusy(true)
@@ -177,12 +180,12 @@ function ChangePasswordForm() {
       // Password change rotates the security stamp (other devices are logged
       // out), so swap this session onto the fresh tokens it returns.
       setTokens(res.data.access, res.data.refresh)
-      setMsg({ ok: true, text: 'Пароль змінено ✓ Інші сеанси завершено.' })
+      setMsg({ ok: true, text: t('security.password.changed') })
       setCurrent('')
       setNext('')
       setConfirm('')
     } catch (err) {
-      setMsg({ ok: false, text: apiErrorMessage(err) ?? 'Не вдалося змінити пароль.' })
+      setMsg({ ok: false, text: apiErrorMessage(err) ?? t('security.password.failed') })
     } finally {
       setBusy(false)
     }
@@ -190,9 +193,9 @@ function ChangePasswordForm() {
 
   return (
     <div>
-      <h3 className="text-sm font-semibold text-gray-900">Зміна пароля</h3>
+      <h3 className="text-sm font-semibold text-gray-900">{t('security.password.title')}</h3>
       <p className="mt-1 text-sm text-gray-500">
-        Після зміни пароля всі інші сеанси буде завершено.
+        {t('security.password.hint')}
       </p>
       <form onSubmit={submit} className="mt-3 flex max-w-sm flex-col gap-3">
         <PasswordInput
@@ -200,28 +203,28 @@ function ChangePasswordForm() {
           required
           value={current}
           onChange={(e) => setCurrent(e.target.value)}
-          placeholder="Поточний пароль"
+          placeholder={t('security.password.current')}
         />
         <PasswordInput
           autoComplete="new-password"
           required
           value={next}
           onChange={(e) => setNext(e.target.value)}
-          placeholder="Новий пароль"
+          placeholder={t('security.password.new')}
         />
         <PasswordInput
           autoComplete="new-password"
           required
           value={confirm}
           onChange={(e) => setConfirm(e.target.value)}
-          placeholder="Повторіть новий пароль"
+          placeholder={t('security.password.repeat')}
         />
         <button
           type="submit"
           disabled={busy}
           className="w-fit rounded-md bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-dark disabled:opacity-60"
         >
-          {busy ? 'Збереження…' : 'Змінити пароль'}
+          {busy ? t('common.saving') : t('security.password.submit')}
         </button>
         {msg && (
           <p className={`text-sm ${msg.ok ? 'text-green-600' : 'text-red-600'}`}>

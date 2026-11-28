@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 // Read-only display (supports fractional fill for averages) or interactive
 // input (pass onChange). `size` in px.
@@ -11,6 +12,7 @@ export function StarRating({
   onChange?: (rating: number) => void
   size?: number
 }) {
+  const { t } = useTranslation('reviews')
   const [hover, setHover] = useState<number | null>(null)
   const interactive = !!onChange
   const shown = hover ?? value
@@ -28,6 +30,7 @@ export function StarRating({
           <Star
             key={i}
             fill={fill}
+            label={t('rateStars', { count: i })}
             size={size}
             interactive={interactive}
             onClick={() => onChange?.(i)}
@@ -42,6 +45,7 @@ export function StarRating({
 
 function Star({
   fill,
+  label,
   size,
   interactive,
   onClick,
@@ -49,6 +53,7 @@ function Star({
   onMouseLeave,
 }: {
   fill: number
+  label: string
   size: number
   interactive: boolean
   onClick: () => void
@@ -77,7 +82,7 @@ function Star({
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
       className="cursor-pointer p-0.5"
-      aria-label={`${Math.round(fill)} зірок`}
+      aria-label={label}
     >
       {star}
     </button>

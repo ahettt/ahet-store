@@ -1,0 +1,62 @@
+{
+  "updateError": "Could not update the cart. Please try again.",
+  "total": "Total",
+  "subtotal": "Subtotal",
+  "paidWithBonuses": "Paid with bonus points",
+  "due": "To pay",
+  "removeItem": "Remove item",
+  "drawer": {
+    "title": "Cart",
+    "empty": "Your cart is empty.",
+    "checkout": "Proceed to checkout"
+  },
+  "quantity": {
+    "decrease": "Decrease quantity",
+    "label": "Quantity",
+    "increase": "Increase quantity"
+  },
+  "page": {
+    "title": "Cart",
+    "loading": "Loading cart…",
+    "backToShop": "← Back to the store",
+    "product": "Product",
+    "price": "Price",
+    "lineTotal": "Total",
+    "totalWithCount_one": "Total ({{count}} item)",
+    "totalWithCount_other": "Total ({{count}} items)",
+    "checkout": "Checkout"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "error": "Could not place the order. Please try again.",
+    "contact": "Contact details",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "phone": "Phone",
+    "delivery": "Delivery",
+    "city": "City",
+    "address": "Post office / Address",
+    "yourOrder": "Your order",
+    "useBonuses": "Use bonus points",
+    "bonusBalance": "Your balance: {{balance}} · You can use up to {{max}}",
+    "applyBonuses_one": "Use {{count}} bonus point",
+    "applyBonuses_other": "Use {{count}} bonus points",
+    "upsell": "Add {{amount}} more to pay up to 75% of the order with bonus points!",
+    "noEarnWithBonuses": "Orders paid with bonus points do not earn new points.",
+    "earnPreview": "This order earns you:",
+    "processing": "Processing…",
+    "submit": "Place order"
+  },
+  "success": {
+    "title": "Thank you for your order!",
+    "orderNumber": "Your order number:",
+    "status": "Status",
+    "processing": "Processing",
+    "bonusEarned": "Bonus points earned",
+    "bonusCredited_one": "{{count}} bonus point added to your account!",
+    "bonusCredited_other": "{{count}} bonus points added to your account!",
+    "noEarnWithBonuses": "This order used bonus points, so it does not earn new ones.",
+    "weWillContact": "We will contact you shortly to confirm.",
+    "continueShopping": "Continue shopping"
+  }
+}

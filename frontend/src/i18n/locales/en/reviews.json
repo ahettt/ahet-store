@@ -1,0 +1,26 @@
+{
+  "title": "Customer reviews",
+  "count_one": "{{count}} review",
+  "count_other": "{{count}} reviews",
+  "staffHint": "You can reply to reviews on behalf of support.",
+  "signInToReview": "<link>Sign in</link> to write a review.",
+  "empty": "No reviews yet. Be the first!",
+  "reply": "Reply",
+  "hideReplies": "Hide replies",
+  "showReplies_one": "Show reply ({{count}})",
+  "showReplies_other": "Show replies ({{count}})",
+  "storeTeam": "Ahet Store team",
+  "replyPlaceholder": "Your reply…",
+  "rateStars_one": "{{count}} star",
+  "rateStars_other": "{{count}} stars",
+  "form": {
+    "ratingRequired": "Please choose a rating",
+    "saveError": "Could not save your review",
+    "yourReview": "Your review",
+    "leaveReview": "Write a review",
+    "placeholder": "Share what you think of the product…",
+    "needsSupport": "Needs a reply from support",
+    "update": "Update review",
+    "submit": "Submit review"
+  }
+}

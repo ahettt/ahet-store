@@ -1,27 +1,31 @@
 import { useEffect, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
+import { useTranslation } from 'react-i18next'
 import {
   getStaffListProductsQueryKey,
   useStaffListProducts,
   useStaffUpdateProduct,
 } from '../../api/generated/catalog-admin/catalog-admin'
 import { formatPrice } from '../../lib/format'
+import { IconFlame, IconSnow, IconWarning } from './icons'
 
 type SortKey = 'title' | 'price' | 'stock' | 'views_count' | 'purchases_count' | 'trending_score'
 const LOW_STOCK = 5
 
-const COLUMNS: { key: SortKey; label: string; align?: string }[] = [
-  { key: 'title', label: 'Назва' },
-  { key: 'price', label: 'Ціна' },
-  { key: 'stock', label: 'Залишок' },
-  { key: 'views_count', label: 'Перегляди' },
-  { key: 'purchases_count', label: 'Продажі' },
-  { key: 'trending_score', label: 'Популярність' },
+// Column headers come from the 'support' dictionary (products.columns.<labelKey>).
+const COLUMNS: { key: SortKey; labelKey: string }[] = [
+  { key: 'title', labelKey: 'title' },
+  { key: 'price', labelKey: 'price' },
+  { key: 'stock', labelKey: 'stock' },
+  { key: 'views_count', labelKey: 'views' },
+  { key: 'purchases_count', labelKey: 'sales' },
+  { key: 'trending_score', labelKey: 'popularity' },
 ]
 
 // Internal product-management table: sortable, with quick inline edit of price
-// and stock, plus staff-only 🔥/🧊 trending badges.
+// and stock, plus staff-only hot/cold trending badges.
 export function ProductsTab({ canEditPrice = false }: { canEditPrice?: boolean }) {
+  const { t } = useTranslation('support')
   const queryClient = useQueryClient()
   const { data, isLoading } = useStaffListProducts()
   const update = useStaffUpdateProduct({
@@ -37,7 +41,7 @@ export function ProductsTab({ canEditPrice = false }: { canEditPrice?: boolean }
 
   const products = data?.data ?? []
 
-  // 🔥/🧊 thresholds: top / bottom decile of the positive trending scores.
+  // Hot/cold thresholds: top / bottom decile of the positive trending scores.
   const scores = products.map((p) => p.trending_score ?? 0).filter((s) => s > 0).sort((a, b) => a - b)
   const pct = (p: number) =>
     scores.length ? scores[Math.min(scores.length - 1, Math.floor(p * scores.length))] : Infinity
@@ -61,20 +65,21 @@ export function ProductsTab({ canEditPrice = false }: { canEditPrice?: boolean }
   const save = (id: number, patch: { price?: string; stock?: number }) =>
     update.mutate({ productId: id, data: patch })
 
-  if (isLoading) return <p className="text-sm text-gray-400">Завантаження…</p>
+  if (isLoading) return <p className="text-sm text-gray-400">{t('loading')}</p>
 
   return (
     <div>
       <div className="mb-3 flex items-center justify-between">
         <p className="text-sm text-gray-500">
-          {products.length} товарів · клік по клітинці «{canEditPrice ? 'Ціна»/«Залишок' : 'Залишок'}» — швидке редагування
+          {t('products.count', { count: products.length })} ·{' '}
+          {canEditPrice ? t('products.editHintPriceStock') : t('products.editHintStock')}
         </p>
         <button
           type="button"
           onClick={() => setSort({ key: 'trending_score', dir: 'desc' })}
-          className="rounded-md bg-gray-900 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-gray-700"
+          className="inline-flex items-center gap-1 rounded-md bg-gray-900 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-gray-700"
         >
-          🔥 Сортувати за популярністю
+          <IconFlame className="h-3.5 w-3.5" /> {t('products.sortByPopularity')}
         </button>
       </div>
 
@@ -85,12 +90,12 @@ export function ProductsTab({ canEditPrice = false }: { canEditPrice?: boolean }
               {COLUMNS.map((col) => (
                 <th key={col.key} className="px-4 py-2">
                   <button type="button" onClick={() => toggleSort(col.key)} className="inline-flex items-center gap-1 hover:text-gray-900">
-                    {col.label}
+                    {t(`products.columns.${col.labelKey}`)}
                     {sort.key === col.key && <span>{sort.dir === 'asc' ? '▲' : '▼'}</span>}
                   </button>
                 </th>
               ))}
-              <th className="px-4 py-2">Тренд</th>
+              <th className="px-4 py-2">{t('products.columns.trend')}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100">
@@ -114,9 +119,11 @@ export function ProductsTab({ canEditPrice = false }: { canEditPrice?: boolean }
                     <EditCell
                       value={String(p.stock)}
                       display={
-                        <span className={p.stock < LOW_STOCK ? 'font-semibold text-red-600' : 'text-gray-900'}>
-                          {p.stock < LOW_STOCK && '⚠️ '}
-                          {p.stock} шт
+                        <span
+                          className={`inline-flex items-center gap-1 ${p.stock < LOW_STOCK ? 'font-semibold text-red-600' : 'text-gray-900'}`}
+                        >
+                          {p.stock < LOW_STOCK && <IconWarning className="h-3.5 w-3.5" />}
+                          {t('products.units', { count: p.stock })}
                         </span>
                       }
                       onSave={(v) => save(p.id, { stock: Math.max(0, parseInt(v, 10) || 0) })}
@@ -126,8 +133,16 @@ export function ProductsTab({ canEditPrice = false }: { canEditPrice?: boolean }
                   <td className="px-4 py-2 text-gray-600">{p.purchases_count}</td>
                   <td className="px-4 py-2 text-gray-600">{(p.trending_score ?? 0).toFixed(2)}</td>
                   <td className="px-4 py-2">
-                    {badge === 'hot' && <span className="rounded-full bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-700">🔥 Hot</span>}
-                    {badge === 'cold' && <span className="rounded-full bg-sky-100 px-2 py-0.5 text-xs font-semibold text-sky-700">🧊 Cold</span>}
+                    {badge === 'hot' && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-700">
+                        <IconFlame className="h-3 w-3" /> {t('products.hot')}
+                      </span>
+                    )}
+                    {badge === 'cold' && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-sky-100 px-2 py-0.5 text-xs font-semibold text-sky-700">
+                        <IconSnow className="h-3 w-3" /> {t('products.cold')}
+                      </span>
+                    )}
                   </td>
                 </tr>
               )
@@ -148,6 +163,7 @@ function EditCell({
   display: React.ReactNode
   onSave: (value: string) => void
 }) {
+  const { t } = useTranslation('support')
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState(value)
   useEffect(() => setDraft(value), [value])
@@ -181,7 +197,7 @@ function EditCell({
       type="button"
       onClick={() => setEditing(true)}
       className="rounded px-1 text-left transition hover:bg-gray-100"
-      title="Редагувати"
+      title={t('products.edit')}
     >
       {display}
     </button>

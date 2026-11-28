@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { getGetMyReviewsQueryKey } from '../../api/generated/accounts/accounts'
 import { getGetProductQueryKey } from '../../api/generated/catalog/catalog'
@@ -17,6 +18,7 @@ export function ReviewForm({
   slug: string
   existing?: { rating: number; text: string }
 }) {
+  const { t } = useTranslation('reviews')
   const queryClient = useQueryClient()
   const [rating, setRating] = useState(existing?.rating ?? 0)
   const [text, setText] = useState(existing?.text ?? '')
@@ -27,7 +29,7 @@ export function ReviewForm({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (rating < 1) {
-      setError('Поставте оцінку')
+      setError(t('form.ratingRequired'))
       return
     }
     setError(null)
@@ -39,7 +41,7 @@ export function ReviewForm({
       queryClient.invalidateQueries({ queryKey: getGetProductQueryKey(slug) })
       queryClient.invalidateQueries({ queryKey: getGetMyReviewsQueryKey() })
     } catch {
-      setError('Не вдалося зберегти відгук')
+      setError(t('form.saveError'))
     } finally {
       setBusy(false)
     }
@@ -48,14 +50,14 @@ export function ReviewForm({
   return (
     <form onSubmit={handleSubmit} className="rounded-lg border border-gray-200 p-4">
       <p className="mb-2 text-sm font-semibold text-gray-900">
-        {existing ? 'Ваш відгук' : 'Залишити відгук'}
+        {existing ? t('form.yourReview') : t('form.leaveReview')}
       </p>
       <StarRating value={rating} onChange={setRating} size={28} />
       <textarea
         value={text}
         onChange={(e) => setText(e.target.value)}
         rows={3}
-        placeholder="Поділіться враженнями про товар…"
+        placeholder={t('form.placeholder')}
         className="mt-3 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-500 focus:outline-none"
       />
       <label className="mt-3 flex cursor-pointer items-center gap-2 text-sm text-gray-700">
@@ -65,7 +67,7 @@ export function ReviewForm({
           onChange={(e) => setNeedsSupport(e.target.checked)}
           className="h-4 w-4 rounded border-gray-300 text-gray-900 focus:ring-gray-500"
         />
-        Потребує відповіді підтримки
+        {t('form.needsSupport')}
       </label>
       {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
       <button
@@ -73,7 +75,7 @@ export function ReviewForm({
         disabled={busy}
         className="mt-2 rounded-md bg-gray-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-gray-700 disabled:opacity-60"
       >
-        {busy ? 'Збереження…' : existing ? 'Оновити відгук' : 'Надіслати відгук'}
+        {busy ? t('common:saving') : existing ? t('form.update') : t('form.submit')}
       </button>
     </form>
   )

@@ -1,0 +1,241 @@
+{
+  "loading": "Loading…",
+  "page": {
+    "title": "Support panel",
+    "backToAccount": "← Account",
+    "tabs": {
+      "analytics": "Analytics",
+      "products": "Products",
+      "chats": "Chats",
+      "comments": "Flagged reviews",
+      "macros": "Macros",
+      "approvals": "Approvals",
+      "staff": "Agents",
+      "audit": "Audit log",
+      "ownerOnly": "Support lead only"
+    }
+  },
+  "priority": {
+    "label": "Priority",
+    "tooltip": "Priority: {{label}}",
+    "low": "Low",
+    "normal": "Normal",
+    "high": "High",
+    "urgent": "Urgent"
+  },
+  "quickReplies": {
+    "askOrder": "Hello! Could you please share your order number?",
+    "forwarded": "Thanks for reaching out! I've passed your question to a specialist.",
+    "resolved": "The issue is resolved. Have a great day! 🙂"
+  },
+  "assign": {
+    "assigned": "Assigned to:",
+    "unassigned": "Unassigned",
+    "takeIt": "Take it",
+    "assignTo": "Assign to…"
+  },
+  "status": {
+    "toggleTitle": "Toggle availability",
+    "away": "Away",
+    "online": "Online"
+  },
+  "chats": {
+    "archive": "Archive",
+    "tickets": "Tickets",
+    "backToActive": "← Active",
+    "searchPlaceholder": "Search: customer, ID, agent…",
+    "empty": "Nothing here yet",
+    "overdueSla": "Overdue (SLA)",
+    "overdue": "Overdue",
+    "assignedTo": "Assigned to {{name}}",
+    "selectTicket": "Select a ticket from the list",
+    "closed": "Closed",
+    "typing": "{{name}} is typing…",
+    "viewing": "{{name}} is viewing this chat",
+    "impersonateTitle": "See the store as this customer",
+    "impersonate": "View as customer",
+    "close": "Close",
+    "cancelBonus": "Cancel the bonus",
+    "internalNote": "Internal note",
+    "noMessages": "No messages",
+    "macroTitle": "Macro: {{title}}",
+    "internalToggle": "Internal note (hidden from the customer)",
+    "internalPlaceholder": "Internal note for the team…",
+    "replyPlaceholder": "Reply as ahetStore…",
+    "addNote": "Add note",
+    "send": "Send",
+    "actionPending": "Sent to the support lead for approval",
+    "actionDone": "Done ✓"
+  },
+  "actionBar": {
+    "bonuses": "Bonuses",
+    "amountPlaceholder": "amount (max {{max}})",
+    "ok": "OK"
+  },
+  "analytics": {
+    "revenueTotal": "Revenue (all time)",
+    "revenueMonth": "Revenue (this month)",
+    "averageOrder": "Average order",
+    "orders": "Orders",
+    "topSales": "Top 5 sellers",
+    "noSales": "No sales yet",
+    "unitsSold": "{{count}} sold",
+    "slaTitle": "Support (SLA)",
+    "open": "Open",
+    "closed": "Closed",
+    "overdue": "Overdue",
+    "satisfaction": "Satisfaction",
+    "lowStock": "Low stock (< 5)",
+    "allStocked": "Everything is in stock",
+    "unitsLeft": "{{count}} left",
+    "myStats": "My stats",
+    "closedTickets": "Tickets closed",
+    "commentsResolved": "Reviews resolved",
+    "avgResolution": "Avg. resolution time",
+    "hours": "{{count}} h",
+    "trending": "Trending now",
+    "trendingHint": "A sales cheat sheet: recommend these products.",
+    "views": "Views",
+    "cartAdds": "Added to cart",
+    "purchases": "Purchases"
+  },
+  "approvals": {
+    "empty": "No approval requests",
+    "grant_one": "Grant {{count}} bonus point",
+    "grant_other": "Grant {{count}} bonus points",
+    "requestFrom": "Requested by",
+    "customer": "customer {{name}}",
+    "approve": "Approve",
+    "reject": "Reject"
+  },
+  "audit": {
+    "empty": "The log is empty",
+    "columns": {
+      "time": "Time",
+      "admin": "Admin",
+      "action": "Action",
+      "customer": "Customer",
+      "details": "Details"
+    },
+    "actions": {
+      "impersonate_start": "Started viewing as customer",
+      "impersonate_end": "Stopped viewing as customer",
+      "tag_add": "Added a tag",
+      "tag_remove": "Removed a tag",
+      "grant_bonuses": "Granted bonuses",
+      "cancel_bonuses": "Cancelled bonuses",
+      "generate_coupon": "Generated a promo code",
+      "close_ticket": "Closed a ticket",
+      "block_user": "Blocked a customer",
+      "unblock_user": "Unblocked a customer",
+      "block_staff": "Blocked an agent",
+      "unblock_staff": "Unblocked an agent"
+    },
+    "bonuses_one": "{{count}} bonus point",
+    "bonuses_other": "{{count}} bonus points"
+  },
+  "customer": {
+    "justNow": "just now",
+    "minutesAgo": "{{count}} min ago",
+    "hoursAgo": "{{count}} h ago",
+    "daysAgo": "{{count}} d ago",
+    "orderStatus": {
+      "new": "New",
+      "processing": "Processing",
+      "shipped": "Shipped",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled"
+    },
+    "customerId": "Customer ID",
+    "online": "Online",
+    "lastSeen": "Last seen {{time}}",
+    "noData": "No data",
+    "blocked": "Customer is blocked",
+    "tags": "Customer tags",
+    "removeTag": "Remove {{label}}",
+    "addTag": "+ tag",
+    "noTags": "No tags available",
+    "recentOrders": "Recent orders",
+    "noOrders": "No orders",
+    "orderNumber": "#{{id}}",
+    "items_one": "{{count}} item",
+    "items_other": "{{count}} items",
+    "moderation": "Moderation",
+    "unblock": "Unblock customer",
+    "block7Days": "Block for 7 days",
+    "blockForever": "Block permanently"
+  },
+  "macros": {
+    "newMacro": "New macro",
+    "titlePlaceholder": "Title",
+    "contentPlaceholder": "Text. Variables: {first_name}, {username}",
+    "add": "Add",
+    "empty": "No macros yet",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete"
+  },
+  "metrics": {
+    "closedTickets": "Tickets closed",
+    "commentsResolved": "Reviews resolved",
+    "positiveRatings": "Positive ratings",
+    "noRatings": "no ratings yet",
+    "totalRatings": "Total ratings"
+  },
+  "products": {
+    "columns": {
+      "title": "Title",
+      "price": "Price",
+      "stock": "Stock",
+      "views": "Views",
+      "sales": "Sales",
+      "popularity": "Popularity",
+      "trend": "Trend"
+    },
+    "count_one": "{{count}} product",
+    "count_other": "{{count}} products",
+    "editHintPriceStock": "click a Price or Stock cell to edit it",
+    "editHintStock": "click a Stock cell to edit it",
+    "sortByPopularity": "Sort by popularity",
+    "units": "{{count}} pcs",
+    "edit": "Edit",
+    "hot": "Hot",
+    "cold": "Cold"
+  },
+  "staff": {
+    "columns": {
+      "operator": "Agent",
+      "role": "Role",
+      "availability": "Availability",
+      "closed": "Closed",
+      "comments": "Reviews",
+      "rating": "Rating",
+      "status": "Status"
+    },
+    "roleLead": "Support lead",
+    "roleOperator": "Agent",
+    "active": "Active",
+    "blocked": "Blocked",
+    "block": "Block",
+    "unblock": "Unblock"
+  },
+  "tagged": {
+    "empty": "No flagged reviews, the queue is empty",
+    "resolved": "Resolved",
+    "replyPlaceholder": "Reply publicly…",
+    "reply": "Reply"
+  },
+  "userChat": {
+    "endConfirm": "End the chat?",
+    "yes": "Yes",
+    "cancel": "Cancel",
+    "end": "End chat",
+    "empty": "Write to us, we're here to help!",
+    "rate": "Rate our support:",
+    "good": "Good",
+    "bad": "Bad",
+    "placeholder": "Your message…",
+    "send": "Send"
+  }
+}

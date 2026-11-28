@@ -1,0 +1,114 @@
+{
+  "common": {
+    "loading": "Loading…",
+    "saving": "Saving…",
+    "save": "Save",
+    "saved": "Saved"
+  },
+  "page": {
+    "title": "My account",
+    "openSupportPanel": "Open the support panel",
+    "tabs": {
+      "profile": "Profile",
+      "orders": "My orders",
+      "viewed": "Recently viewed",
+      "comments": "My reviews",
+      "security": "Security & 2FA"
+    },
+    "wishlist": "My wishlist",
+    "support": "Support",
+    "supportPanel": "Support panel",
+    "signOut": "Sign out"
+  },
+  "bonus": {
+    "title": "Your bonus balance",
+    "earnedOnPurchases": "Earned with every purchase"
+  },
+  "comments": {
+    "title": "My reviews",
+    "empty": "You haven't written any reviews yet."
+  },
+  "orders": {
+    "title": "My orders",
+    "loadFailed": "Could not load your orders.",
+    "empty": "You have no orders yet.",
+    "orderNumber": "Order #{{id}}",
+    "bonusEarned_one": "+{{count}} bonus point",
+    "bonusEarned_other": "+{{count}} bonus points",
+    "status": {
+      "new": "New",
+      "processing": "Processing",
+      "shipped": "Shipped",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled"
+    }
+  },
+  "viewed": {
+    "title": "Recently viewed",
+    "loadFailed": "Could not load your history.",
+    "empty": "You haven't viewed any products yet."
+  },
+  "profile": {
+    "title": "Personal details",
+    "staffTitle": "Your name",
+    "hint": "These details are filled in automatically at checkout.",
+    "staffHint": "The name your colleagues see in the support workspace.",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "Email",
+    "phone": "Phone",
+    "city": "City",
+    "deliveryAddress": "Post office / address",
+    "saveFailed": "Could not save. This email may already be in use."
+  },
+  "security": {
+    "title": "Security & 2FA",
+    "intro": "Choose how to confirm sign-ins to your account.",
+    "methodFailed": "Could not change the method.",
+    "telegramLinkFailed": "Could not start linking Telegram.",
+    "methods": {
+      "none": {
+        "title": "No 2FA",
+        "description": "Password only."
+      },
+      "telegram": {
+        "title": "Telegram",
+        "linked": "One-tap confirmation in Telegram.",
+        "notLinked": "Link Telegram first (the bot will open).",
+        "linking": "Waiting for the link…"
+      },
+      "email": {
+        "title": "Email",
+        "description": "A 6-digit code sent to {{email}}."
+      }
+    },
+    "sessions": {
+      "title": "Active sessions",
+      "hint": "Sign out on all other devices (this one stays signed in).",
+      "ending": "Signing out…",
+      "endAll": "Sign out all other sessions",
+      "ended": "All other sessions are signed out",
+      "endFailed": "Could not end the sessions"
+    },
+    "password": {
+      "title": "Change password",
+      "hint": "Changing the password signs out all other sessions.",
+      "current": "Current password",
+      "new": "New password",
+      "repeat": "Repeat the new password",
+      "submit": "Change password",
+      "mismatch": "The new passwords do not match.",
+      "tooShort": "The password must be at least 8 characters.",
+      "changed": "Password changed ✓ Other sessions are signed out.",
+      "failed": "Could not change the password."
+    }
+  },
+  "supportChat": {
+    "title": "Support",
+    "backToAccount": "Account",
+    "team": "ahetStore support",
+    "pageSubtitle": "We're here — send us a message",
+    "widgetSubtitle": "We usually reply quickly",
+    "widgetLabel": "Support chat"
+  }
+}

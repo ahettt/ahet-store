@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router-dom'
 import { useGetProduct } from '../api/generated/catalog/catalog'
 import { Breadcrumbs, type Crumb } from '../components/Breadcrumbs'
@@ -11,6 +12,7 @@ import { useRecentlyViewed } from '../hooks/useRecentlyViewed'
 import { formatPrice } from '../lib/format'
 
 export function ProductDetail() {
+  const { t } = useTranslation('catalog')
   const { slug } = useParams<{ slug: string }>()
   const isStaff = useIsStaff()
   const { data, isLoading, isError } = useGetProduct(slug ?? '', {
@@ -31,13 +33,13 @@ export function ProductDetail() {
   }, [productId, record])
 
   if (isLoading) {
-    return <p className="p-6 text-gray-500">Завантаження товару…</p>
+    return <p className="p-6 text-gray-500">{t('product.loading')}</p>
   }
   if (isError || !product) {
     return (
       <div className="mx-auto max-w-4xl p-6">
-        <Breadcrumbs crumbs={[{ label: 'Головна', to: '/' }]} />
-        <p className="mt-6 text-red-600">Товар не знайдено.</p>
+        <Breadcrumbs crumbs={[{ label: t('common:home'), to: '/' }]} />
+        <p className="mt-6 text-red-600">{t('product.notFound')}</p>
       </div>
     )
   }
@@ -52,7 +54,7 @@ export function ProductDetail() {
   const onSale = product.discount_price != null && product.is_active
 
   const crumbs: Crumb[] = [
-    { label: 'Головна', to: '/' },
+    { label: t('common:home'), to: '/' },
     // Full ancestral path (root → parent), then the leaf category, then self.
     ...(product.category.ancestors ?? []).map((ancestor) => ({
       label: ancestor.name,
@@ -101,7 +103,7 @@ export function ProductDetail() {
               inStock ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-700'
             }`}
           >
-            {inStock ? 'В наявності' : 'Немає в наявності'}
+            {inStock ? t('stock.in') : t('stock.out')}
           </span>
 
           {!isStaff && (
@@ -114,7 +116,7 @@ export function ProductDetail() {
           {product.description && (
             <div className="border-t border-gray-100 pt-4">
               <h2 className="mb-2 text-sm font-semibold text-gray-900">
-                Опис
+                {t('product.description')}
               </h2>
               <p className="whitespace-pre-line text-sm leading-relaxed text-gray-600">
                 {product.description}
@@ -141,6 +143,7 @@ function AddToCartButton({
   productId: number
   disabled: boolean
 }) {
+  const { t } = useTranslation('catalog')
   const { addToCart, isAdding } = useCart()
   const [added, setAdded] = useState(false)
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -172,7 +175,7 @@ function AddToCartButton({
         added ? 'bg-green-600' : 'bg-brand hover:bg-brand-dark'
       }`}
     >
-      {disabled ? 'Немає в наявності' : added ? 'Додано!' : 'У кошик'}
+      {disabled ? t('stock.out') : added ? t('product.added') : t('product.addToCart')}
     </button>
   )
 }
@@ -181,6 +184,7 @@ function AddToCartButton({
 // current page URL. Copying is a deliberate two-step: the first click only
 // warns that the next click will copy; the second click performs the copy.
 function CopyLinkCrumb({ title }: { title: string }) {
+  const { t } = useTranslation('catalog')
   const [mode, setMode] = useState<'idle' | 'warn' | 'copied'>('idle')
   const [hovered, setHovered] = useState(false)
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -252,8 +256,8 @@ function CopyLinkCrumb({ title }: { title: string }) {
           <span className={`absolute -top-1 left-6 h-2 w-2 rotate-45 ${bg}`} />
           <span className="flex-1 leading-relaxed">
             {isWarn
-              ? 'Наступний клік скопіює посилання на товар у буфер обміну.'
-              : 'Посилання на товар скопійовано в буфер обміну!'}
+              ? t('product.copyHint')
+              : t('product.copied')}
           </span>
           <button
             type="button"
@@ -261,7 +265,7 @@ function CopyLinkCrumb({ title }: { title: string }) {
               clearTimer()
               setMode('idle')
             }}
-            aria-label="Закрити"
+            aria-label={t('common:close')}
             className="shrink-0 text-white/70 transition hover:text-white"
           >
             ✕

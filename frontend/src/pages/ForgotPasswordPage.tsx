@@ -1,8 +1,10 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { requestPasswordReset } from '../api/generated/auth/auth'
 
 export function ForgotPasswordPage() {
+  const { t } = useTranslation('auth')
   const [email, setEmail] = useState('')
   const [busy, setBusy] = useState(false)
   const [sent, setSent] = useState(false)
@@ -21,27 +23,23 @@ export function ForgotPasswordPage() {
 
   return (
     <div className="mx-auto max-w-md p-6">
-      <h1 className="mb-6 text-2xl font-bold text-gray-900">Відновлення пароля</h1>
+      <h1 className="mb-6 text-2xl font-bold text-gray-900">{t('forgot.title')}</h1>
       {sent ? (
         <div className="rounded-lg border border-gray-200 p-5 text-sm text-gray-700">
-          <p>
-            Якщо акаунт із такою адресою існує, ми надіслали на неї лист із
-            посиланням для встановлення нового пароля.
-          </p>
+          <p>{t('forgot.sent')}</p>
           <p className="mt-4">
             <Link to="/login" className="font-medium text-brand hover:underline">
-              ← Повернутися до входу
+              ← {t('forgot.backToSignIn')}
             </Link>
           </p>
         </div>
       ) : (
         <form onSubmit={submit} className="flex flex-col gap-4">
           <p className="text-sm text-gray-500">
-            Вкажіть email вашого акаунта — ми надішлемо посилання для встановлення
-            нового пароля.
+            {t('forgot.intro')}
           </p>
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-gray-500">Email</span>
+            <span className="text-xs font-medium text-gray-500">{t('forgot.email')}</span>
             <input
               type="email"
               required
@@ -55,10 +53,10 @@ export function ForgotPasswordPage() {
             disabled={busy}
             className="rounded-md bg-brand px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark disabled:opacity-60"
           >
-            {busy ? 'Надсилання…' : 'Надіслати посилання'}
+            {busy ? t('forgot.sending') : t('forgot.send')}
           </button>
           <Link to="/login" className="text-sm text-gray-500 hover:text-gray-900">
-            ← Повернутися до входу
+            ← {t('forgot.backToSignIn')}
           </Link>
         </form>
       )}

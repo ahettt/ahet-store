@@ -1,9 +1,11 @@
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { useGetMyReviews } from '../../api/generated/accounts/accounts'
 import { StarRating } from '../../components/reviews/StarRating'
+import { currentLocale } from '../../i18n'
 
 function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString('uk-UA', {
+  return new Date(iso).toLocaleDateString(currentLocale(), {
     day: '2-digit',
     month: 'long',
     year: 'numeric',
@@ -11,22 +13,23 @@ function formatDate(iso: string): string {
 }
 
 export function CommentsTab() {
+  const { t } = useTranslation('account')
   const { data, isLoading } = useGetMyReviews()
   const reviews = data?.data ?? []
 
   return (
     <div>
-      <h2 className="mb-5 text-lg font-semibold text-gray-900">Мої відгуки</h2>
+      <h2 className="mb-5 text-lg font-semibold text-gray-900">{t('comments.title')}</h2>
 
       {isLoading ? (
-        <p className="text-gray-500">Завантаження…</p>
+        <p className="text-gray-500">{t('common.loading')}</p>
       ) : reviews.length === 0 ? (
         <div className="flex flex-col items-center rounded-lg border border-dashed border-gray-300 p-12 text-center">
           <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gray-100 text-3xl">
             💬
           </div>
           <p className="max-w-sm text-gray-500">
-            Ви ще не залишили жодного відгуку.
+            {t('comments.empty')}
           </p>
         </div>
       ) : (

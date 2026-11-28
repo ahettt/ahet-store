@@ -1,0 +1,68 @@
+{
+  "updateError": "Не вдалося оновити кошик. Спробуйте ще раз.",
+  "total": "Разом",
+  "subtotal": "Сума",
+  "paidWithBonuses": "Оплачено бонусами",
+  "due": "До сплати",
+  "removeItem": "Видалити товар",
+  "drawer": {
+    "title": "Кошик",
+    "empty": "Кошик порожній.",
+    "checkout": "Перейти до оформлення замовлення"
+  },
+  "quantity": {
+    "decrease": "Зменшити кількість",
+    "label": "Кількість",
+    "increase": "Збільшити кількість"
+  },
+  "page": {
+    "title": "Кошик",
+    "loading": "Завантаження кошика…",
+    "backToShop": "← Повернутися до магазину",
+    "product": "Товар",
+    "price": "Ціна",
+    "lineTotal": "Сума",
+    "totalWithCount_one": "Разом ({{count}})",
+    "totalWithCount_few": "Разом ({{count}})",
+    "totalWithCount_many": "Разом ({{count}})",
+    "totalWithCount_other": "Разом ({{count}})",
+    "checkout": "Оформити замовлення"
+  },
+  "checkout": {
+    "title": "Оформлення замовлення",
+    "error": "Не вдалося оформити замовлення. Спробуйте ще раз.",
+    "contact": "Контактна інформація",
+    "firstName": "Ім'я",
+    "lastName": "Прізвище",
+    "phone": "Телефон",
+    "delivery": "Доставка",
+    "city": "Місто",
+    "address": "Відділення пошти / Адреса",
+    "yourOrder": "Ваше замовлення",
+    "useBonuses": "Використати бонуси",
+    "bonusBalance": "Ваш баланс: {{balance}} · Можна списати до {{max}}",
+    "applyBonuses_one": "Списати {{count}} бонус",
+    "applyBonuses_few": "Списати {{count}} бонуси",
+    "applyBonuses_many": "Списати {{count}} бонусів",
+    "applyBonuses_other": "Списати {{count}} бонусів",
+    "upsell": "Додайте товарів ще на {{amount}}, щоб мати можливість оплатити бонусами до 75% вартості!",
+    "noEarnWithBonuses": "За замовлення з оплатою бонусами нові бонуси не нараховуються.",
+    "earnPreview": "За це замовлення ви отримаєте:",
+    "processing": "Обробка…",
+    "submit": "Підтвердити замовлення"
+  },
+  "success": {
+    "title": "Дякуємо за замовлення!",
+    "orderNumber": "Ваш номер замовлення:",
+    "status": "Статус",
+    "processing": "В обробці",
+    "bonusEarned": "Нараховано бонусів",
+    "bonusCredited_one": "Нараховано {{count}} бонус на ваш рахунок!",
+    "bonusCredited_few": "Нараховано {{count}} бонуси на ваш рахунок!",
+    "bonusCredited_many": "Нараховано {{count}} бонусів на ваш рахунок!",
+    "bonusCredited_other": "Нараховано {{count}} бонусів на ваш рахунок!",
+    "noEarnWithBonuses": "Оскільки для цього замовлення були використані бонуси, нові бонуси не нараховуються.",
+    "weWillContact": "Ми зв'яжемося з вами найближчим часом для підтвердження.",
+    "continueShopping": "Продовжити покупки"
+  }
+}

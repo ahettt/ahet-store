@@ -1,0 +1,38 @@
+{
+  "loading": "Завантаження…",
+  "close": "Закрити",
+  "cancel": "Скасувати",
+  "send": "Надіслати",
+  "sending": "Надсилання…",
+  "saving": "Збереження…",
+  "home": "Головна",
+  "collapse": "Згорнути",
+  "expand": "Розгорнути",
+  "breadcrumbs": "Навігаційний ланцюжок",
+  "bonusPlus_one": "+{{count}} бонус",
+  "bonusPlus_few": "+{{count}} бонуси",
+  "bonusPlus_many": "+{{count}} бонусів",
+  "bonusPlus_other": "+{{count}} бонусів",
+  "header": {
+    "cart": "Кошик",
+    "wishlist": "Обране",
+    "supportPanel": "Панель підтримки",
+    "themeToLight": "Увімкнути світлу тему",
+    "themeToDark": "Увімкнути темну тему",
+    "themeLight": "Світла тема",
+    "themeDark": "Темна тема",
+    "signIn": "Увійти"
+  },
+  "impersonation": {
+    "banner": "Режим перегляду від імені клієнта: <strong>{{name}}</strong> — оформлення замовлень вимкнено",
+    "exit": "Вийти з режиму"
+  },
+  "password": {
+    "hide": "Сховати пароль",
+    "show": "Показати пароль"
+  },
+  "roles": {
+    "lead": "Тімлід підтримки",
+    "operator": "Оператор підтримки"
+  }
+}

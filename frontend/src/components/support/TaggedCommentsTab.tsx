@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { useCreateReply } from '../../api/generated/reviews/reviews'
 import {
@@ -13,14 +14,15 @@ import type { TaggedCommentOut } from '../../api/generated/onlineStoreAPI.schema
 // support reply. Admins answer (a public ReviewReply) and mark them resolved to
 // clear the queue.
 export function TaggedCommentsTab() {
+  const { t } = useTranslation('support')
   const { data, isLoading } = useListTaggedComments({ query: { refetchInterval: 8000 } })
   const comments = data?.data ?? []
 
-  if (isLoading) return <p className="p-6 text-sm text-gray-400">Завантаження…</p>
+  if (isLoading) return <p className="p-6 text-sm text-gray-400">{t('loading')}</p>
   if (comments.length === 0) {
     return (
       <div className="rounded-lg border border-dashed border-gray-300 p-10 text-center text-sm text-gray-400">
-        Немає позначених коментарів — черга порожня 🎉
+        {t('tagged.empty')}
       </div>
     )
   }
@@ -35,6 +37,7 @@ export function TaggedCommentsTab() {
 }
 
 function TaggedComment({ comment }: { comment: TaggedCommentOut }) {
+  const { t } = useTranslation('support')
   const queryClient = useQueryClient()
   const [text, setText] = useState('')
   const invalidate = () =>
@@ -75,7 +78,7 @@ function TaggedComment({ comment }: { comment: TaggedCommentOut }) {
           disabled={resolveMutation.isPending}
           className="shrink-0 rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-700 disabled:opacity-60"
         >
-          Вирішено
+          {t('tagged.resolved')}
         </button>
       </div>
 
@@ -104,7 +107,7 @@ function TaggedComment({ comment }: { comment: TaggedCommentOut }) {
               sendReply()
             }
           }}
-          placeholder="Відповісти публічно…"
+          placeholder={t('tagged.replyPlaceholder')}
           className="min-w-0 flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-500 focus:outline-none"
         />
         <button
@@ -113,7 +116,7 @@ function TaggedComment({ comment }: { comment: TaggedCommentOut }) {
           disabled={!text.trim() || replyMutation.isPending}
           className="shrink-0 rounded-md bg-gray-900 px-3 py-2 text-sm font-semibold text-white transition hover:bg-gray-700 disabled:opacity-60"
         >
-          Відповісти
+          {t('tagged.reply')}
         </button>
       </div>
     </li>

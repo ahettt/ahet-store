@@ -1,26 +1,29 @@
+import { useTranslation } from 'react-i18next'
 import { useGetMyOrders } from '../../api/generated/orders/orders'
 import type { OrderOut } from '../../api/generated/onlineStoreAPI.schemas'
+import { currentLocale } from '../../i18n'
 import { formatPrice } from '../../lib/format'
 import { StatusStepper } from './StatusStepper'
 
 export function OrdersTab() {
+  const { t } = useTranslation('account')
   const { data, isLoading, isError } = useGetMyOrders()
   const orders = data?.data ?? []
 
-  if (isLoading) return <p className="text-gray-500">Завантаження…</p>
-  if (isError) return <p className="text-red-600">Не вдалося завантажити замовлення.</p>
+  if (isLoading) return <p className="text-gray-500">{t('common.loading')}</p>
+  if (isError) return <p className="text-red-600">{t('orders.loadFailed')}</p>
 
   if (orders.length === 0) {
     return (
       <div className="rounded-lg border border-dashed border-gray-300 p-10 text-center">
-        <p className="text-gray-500">У вас ще немає замовлень.</p>
+        <p className="text-gray-500">{t('orders.empty')}</p>
       </div>
     )
   }
 
   return (
     <div className="flex flex-col gap-4">
-      <h2 className="text-lg font-semibold text-gray-900">Мої замовлення</h2>
+      <h2 className="text-lg font-semibold text-gray-900">{t('orders.title')}</h2>
       {orders.map((order) => (
         <OrderCard key={order.id} order={order} />
       ))}
@@ -29,7 +32,8 @@ export function OrdersTab() {
 }
 
 function OrderCard({ order }: { order: OrderOut }) {
-  const date = new Date(order.created_at).toLocaleDateString('uk-UA', {
+  const { t } = useTranslation('account')
+  const date = new Date(order.created_at).toLocaleDateString(currentLocale(), {
     day: '2-digit',
     month: 'long',
     year: 'numeric',
@@ -39,7 +43,7 @@ function OrderCard({ order }: { order: OrderOut }) {
     <div className="rounded-lg border border-gray-200 p-5">
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
         <div>
-          <p className="font-semibold text-gray-900">Замовлення №{order.id}</p>
+          <p className="font-semibold text-gray-900">{t('orders.orderNumber', { id: order.id })}</p>
           <p className="text-xs text-gray-500">{date}</p>
         </div>
         <div className="text-right">
@@ -48,7 +52,7 @@ function OrderCard({ order }: { order: OrderOut }) {
           </p>
           {order.bonus_earned > 0 && (
             <p className="text-xs font-medium text-amber-600">
-              +{order.bonus_earned} бонусів
+              {t('orders.bonusEarned', { count: order.bonus_earned })}
             </p>
           )}
         </div>

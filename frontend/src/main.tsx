@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { BrowserRouter } from 'react-router-dom'
+import './i18n' // side-effect: initializes translations before the first render
 import './api/http' // side-effect: sets axios baseURL before any request
 import './index.css'
 import { AppShell } from './components/AppShell.tsx'

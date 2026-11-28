@@ -1,10 +1,12 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router-dom'
 import { GoogleSignInButton } from '../components/GoogleSignInButton'
 import { PasswordInput } from '../components/PasswordInput'
 import { useAuth } from '../hooks/useAuth'
 
 export function RegisterPage() {
+  const { t } = useTranslation('auth')
   const navigate = useNavigate()
   const { register } = useAuth()
 
@@ -22,7 +24,7 @@ export function RegisterPage() {
       const result = await register(name, email, password)
       if (result.status === 'authed') navigate('/')
     } catch {
-      setError('Не вдалося зареєструватися. Можливо, акаунт із таким email вже існує.')
+      setError(t('register.failed'))
     } finally {
       setBusy(false)
     }
@@ -30,10 +32,10 @@ export function RegisterPage() {
 
   return (
     <div className="mx-auto max-w-md p-6">
-      <h1 className="mb-6 text-2xl font-bold text-gray-900">Реєстрація</h1>
+      <h1 className="mb-6 text-2xl font-bold text-gray-900">{t('register.title')}</h1>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <label className="flex flex-col gap-1">
-          <span className="text-xs font-medium text-gray-500">Ім'я</span>
+          <span className="text-xs font-medium text-gray-500">{t('register.name')}</span>
           <input
             required
             value={name}
@@ -42,7 +44,7 @@ export function RegisterPage() {
           />
         </label>
         <label className="flex flex-col gap-1">
-          <span className="text-xs font-medium text-gray-500">Email</span>
+          <span className="text-xs font-medium text-gray-500">{t('register.email')}</span>
           <input
             type="email"
             required
@@ -52,7 +54,7 @@ export function RegisterPage() {
           />
         </label>
         <label className="flex flex-col gap-1">
-          <span className="text-xs font-medium text-gray-500">Пароль</span>
+          <span className="text-xs font-medium text-gray-500">{t('register.password')}</span>
           <PasswordInput
             required
             minLength={8}
@@ -69,13 +71,13 @@ export function RegisterPage() {
           disabled={busy}
           className="rounded-md bg-brand px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark disabled:opacity-60"
         >
-          {busy ? 'Реєстрація…' : 'Зареєструватися'}
+          {busy ? t('register.submitting') : t('register.submit')}
         </button>
       </form>
 
       <div className="my-5 flex items-center gap-3 text-xs text-gray-400">
         <span className="h-px flex-1 bg-gray-200" />
-        або
+        {t('login.or')}
         <span className="h-px flex-1 bg-gray-200" />
       </div>
       <div className="flex justify-center">
@@ -83,9 +85,9 @@ export function RegisterPage() {
       </div>
 
       <p className="mt-4 text-sm text-gray-500">
-        Вже маєте акаунт?{' '}
+        {t('register.haveAccount')}{' '}
         <Link to="/login" className="font-medium text-gray-900 hover:underline">
-          Увійти
+          {t('register.signIn')}
         </Link>
       </p>
     </div>

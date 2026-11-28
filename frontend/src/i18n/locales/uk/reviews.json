@@ -1,0 +1,32 @@
+{
+  "title": "Відгуки покупців",
+  "count_one": "{{count}} відгук",
+  "count_few": "{{count}} відгуки",
+  "count_many": "{{count}} відгуків",
+  "count_other": "{{count}} відгуків",
+  "staffHint": "Ви можете відповідати на відгуки як представник підтримки.",
+  "signInToReview": "<link>Увійдіть</link>, щоб залишити відгук.",
+  "empty": "Ще немає відгуків. Будьте першим!",
+  "reply": "Відповісти",
+  "hideReplies": "Сховати відповіді",
+  "showReplies_one": "Показати відповіді ({{count}})",
+  "showReplies_few": "Показати відповіді ({{count}})",
+  "showReplies_many": "Показати відповіді ({{count}})",
+  "showReplies_other": "Показати відповіді ({{count}})",
+  "storeTeam": "Адміністрація Ahet Store",
+  "replyPlaceholder": "Ваша відповідь…",
+  "rateStars_one": "{{count}} зірка",
+  "rateStars_few": "{{count}} зірки",
+  "rateStars_many": "{{count}} зірок",
+  "rateStars_other": "{{count}} зірок",
+  "form": {
+    "ratingRequired": "Поставте оцінку",
+    "saveError": "Не вдалося зберегти відгук",
+    "yourReview": "Ваш відгук",
+    "leaveReview": "Залишити відгук",
+    "placeholder": "Поділіться враженнями про товар…",
+    "needsSupport": "Потребує відповіді підтримки",
+    "update": "Оновити відгук",
+    "submit": "Надіслати відгук"
+  }
+}

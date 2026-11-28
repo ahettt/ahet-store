@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import type { CategoryNode } from '../lib/categoryTree'
 
 type Props = {
@@ -21,6 +22,7 @@ export function CategoryTree({
   onToggle,
   depth = 0,
 }: Props) {
+  const { t } = useTranslation()
   return (
     <ul className="flex flex-col gap-0.5">
       {nodes.map((node) => {
@@ -44,7 +46,7 @@ export function CategoryTree({
                 <button
                   type="button"
                   onClick={() => onToggle(node.id)}
-                  aria-label={isExpanded ? 'Згорнути' : 'Розгорнути'}
+                  aria-label={isExpanded ? t('collapse') : t('expand')}
                   aria-expanded={isExpanded}
                   className="flex h-7 w-6 shrink-0 items-center justify-center text-gray-400 transition hover:text-gray-700"
                 >

@@ -11,6 +11,7 @@ import type { CartOut } from '../api/generated/onlineStoreAPI.schemas'
 import { useAuth } from './useAuth'
 import { useToast } from './useToast'
 import { apiErrorMessage } from '../lib/apiError'
+import i18n from '../i18n'
 
 // Single source of truth for the cart: the React Query cache. Every consumer
 // (header badge, drawer, cart page) shares one query key, so writing each
@@ -21,7 +22,7 @@ export function useCart() {
   // asynchronously. /api/cart answers anonymous callers with 200 and an empty
   // cart, so a request that races that restore would cache the empty anonymous
   // cart and never retry (no 401 for the interceptor to catch) — the shopper
-  // would see "Кошик (0)" until the next mutation. Wait for auth to settle.
+  // would see "Cart (0)" until the next mutation. Wait for auth to settle.
   const { isLoading: authLoading } = useAuth()
   const cartQuery = useGetCart({ query: { enabled: !authLoading } })
 
@@ -33,7 +34,7 @@ export function useCart() {
   // Cart writes used to fail silently (unhandled rejection, no UI feedback) —
   // surface the server's message so the shopper knows what happened.
   const onError = (err: unknown) =>
-    showToast(apiErrorMessage(err) ?? 'Не вдалося оновити кошик. Спробуйте ще раз.')
+    showToast(apiErrorMessage(err) ?? i18n.t('cart:updateError'))
 
   const addMutation = useAddToCart({ mutation: { onSuccess, onError } })
   const updateMutation = useUpdateCartItem({ mutation: { onSuccess, onError } })

@@ -1,8 +1,10 @@
+import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router-dom'
 import { useGetOrder } from '../api/generated/orders/orders'
 import { formatPrice } from '../lib/format'
 
 export function OrderSuccessPage() {
+  const { t } = useTranslation('cart')
   const { id } = useParams<{ id: string }>()
   const orderId = Number(id)
   const { data } = useGetOrder(orderId, {
@@ -19,9 +21,9 @@ export function OrderSuccessPage() {
           </svg>
         </div>
 
-        <h1 className="text-2xl font-bold text-gray-900">Дякуємо за замовлення!</h1>
+        <h1 className="text-2xl font-bold text-gray-900">{t('success.title')}</h1>
         <p className="mt-2 text-gray-600">
-          Ваш номер замовлення:{' '}
+          {t('success.orderNumber')}{' '}
           <span className="font-semibold text-gray-900">#{id}</span>
         </p>
 
@@ -30,7 +32,7 @@ export function OrderSuccessPage() {
             {order.applied_bonuses > 0 && (
               <>
                 <div className="flex justify-between py-1">
-                  <span className="text-gray-500">Сума</span>
+                  <span className="text-gray-500">{t('subtotal')}</span>
                   <span className="text-gray-900">
                     {formatPrice(
                       String(Number(order.total_price) + order.applied_bonuses),
@@ -38,24 +40,24 @@ export function OrderSuccessPage() {
                   </span>
                 </div>
                 <div className="flex justify-between py-1 text-amber-700">
-                  <span>Оплачено бонусами</span>
+                  <span>{t('paidWithBonuses')}</span>
                   <span>−{order.applied_bonuses}</span>
                 </div>
               </>
             )}
             <div className="flex justify-between py-1">
-              <span className="text-gray-500">До сплати</span>
+              <span className="text-gray-500">{t('due')}</span>
               <span className="font-semibold text-gray-900">
                 {formatPrice(order.total_price)}
               </span>
             </div>
             <div className="flex justify-between py-1">
-              <span className="text-gray-500">Статус</span>
-              <span className="text-gray-900">В обробці</span>
+              <span className="text-gray-500">{t('success.status')}</span>
+              <span className="text-gray-900">{t('success.processing')}</span>
             </div>
             {order.bonus_earned > 0 && (
               <div className="flex justify-between py-1">
-                <span className="text-gray-500">Нараховано бонусів</span>
+                <span className="text-gray-500">{t('success.bonusEarned')}</span>
                 <span className="font-semibold text-amber-600">
                   +{order.bonus_earned}
                 </span>
@@ -66,26 +68,25 @@ export function OrderSuccessPage() {
 
         {order && order.bonus_earned > 0 && (
           <p className="mt-4 rounded-md bg-amber-50 px-4 py-2 text-sm font-medium text-amber-700">
-            Нараховано {order.bonus_earned} бонусів на ваш рахунок!
+            {t('success.bonusCredited', { count: order.bonus_earned })}
           </p>
         )}
 
         {order && order.applied_bonuses > 0 && (
           <p className="mt-4 rounded-md bg-gray-50 px-4 py-2 text-sm text-gray-500">
-            Оскільки для цього замовлення були використані бонуси, нові бонуси не
-            нараховуються.
+            {t('success.noEarnWithBonuses')}
           </p>
         )}
 
         <p className="mt-6 text-sm text-gray-500">
-          Ми зв'яжемося з вами найближчим часом для підтвердження.
+          {t('success.weWillContact')}
         </p>
 
         <Link
           to="/"
           className="mt-6 inline-block rounded-md bg-brand px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark"
         >
-          Продовжити покупки
+          {t('success.continueShopping')}
         </Link>
       </div>
     </div>

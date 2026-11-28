@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
 // A breadcrumb crumb can be a route link (`to`), an in-page action (`onClick`,
@@ -12,8 +13,9 @@ export type Crumb = {
 }
 
 export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
+  const { t } = useTranslation()
   return (
-    <nav aria-label="Навігаційний ланцюжок">
+    <nav aria-label={t('breadcrumbs')}>
       <ol className="flex flex-wrap items-center gap-2 text-sm text-gray-500">
         {crumbs.map((crumb, index) => {
           const isLast = index === crumbs.length - 1

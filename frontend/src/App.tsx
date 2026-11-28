@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router-dom'
 import {
   useListCategories,
@@ -15,12 +16,13 @@ import { buildCategoryTree, subtreeCounts } from './lib/categoryTree'
 
 type SortKey = 'newest' | 'popular' | 'price-asc' | 'price-desc' | 'discount'
 
-const SORT_OPTIONS: { value: SortKey; label: string }[] = [
-  { value: 'newest', label: 'Спочатку нові' },
-  { value: 'popular', label: 'За популярністю' },
-  { value: 'price-asc', label: 'Ціна: за зростанням' },
-  { value: 'price-desc', label: 'Ціна: за спаданням' },
-  { value: 'discount', label: 'Найбільша знижка' },
+// Labels live in the catalog dictionary under sort.<value>.
+const SORT_OPTIONS: { value: SortKey; labelKey: string }[] = [
+  { value: 'newest', labelKey: 'sort.newest' },
+  { value: 'popular', labelKey: 'sort.popular' },
+  { value: 'price-asc', labelKey: 'sort.priceAsc' },
+  { value: 'price-desc', labelKey: 'sort.priceDesc' },
+  { value: 'discount', labelKey: 'sort.discount' },
 ]
 
 function effectivePrice(product: ProductOut): number {
@@ -82,6 +84,7 @@ function PriceFilter({
   max: number | null
   onApply: (min: number | null, max: number | null) => void
 }) {
+  const { t } = useTranslation('catalog')
   const [from, setFrom] = useState(min == null ? '' : String(min))
   const [to, setTo] = useState(max == null ? '' : String(max))
 
@@ -102,14 +105,14 @@ function PriceFilter({
   return (
     <form onSubmit={submit} className="mb-4 rounded-md border border-gray-200 p-3">
       <div className="mb-2 flex items-center justify-between">
-        <span className="text-sm font-semibold text-gray-900">Ціна, ₴</span>
+        <span className="text-sm font-semibold text-gray-900">{t('priceFilter.title')}</span>
         {(min != null || max != null) && (
           <button
             type="button"
             onClick={() => onApply(null, null)}
             className="text-xs text-brand hover:underline"
           >
-            Скинути
+            {t('priceFilter.reset')}
           </button>
         )}
       </div>
@@ -118,8 +121,8 @@ function PriceFilter({
           inputMode="numeric"
           value={from}
           onChange={(e) => setFrom(e.target.value)}
-          placeholder="від"
-          aria-label="Ціна від"
+          placeholder={t('priceFilter.from')}
+          aria-label={t('priceFilter.fromLabel')}
           className={inputClass}
         />
         <span className="shrink-0 text-gray-400">—</span>
@@ -127,8 +130,8 @@ function PriceFilter({
           inputMode="numeric"
           value={to}
           onChange={(e) => setTo(e.target.value)}
-          placeholder="до"
-          aria-label="Ціна до"
+          placeholder={t('priceFilter.to')}
+          aria-label={t('priceFilter.toLabel')}
           className={inputClass}
         />
       </div>
@@ -136,13 +139,14 @@ function PriceFilter({
         type="submit"
         className="mt-2 w-full rounded-md bg-gray-900 px-3 py-1.5 text-sm font-medium text-white transition hover:bg-gray-700"
       >
-        Застосувати
+        {t('priceFilter.apply')}
       </button>
     </form>
   )
 }
 
 function App() {
+  const { t } = useTranslation('catalog')
   const [searchParams, setSearchParams] = useSearchParams()
   const query = (searchParams.get('q') ?? '').trim()
 
@@ -229,13 +233,13 @@ function App() {
   }, [selectedCategoryId, categoriesQuery.data])
 
   if (productsQuery.isLoading || categoriesQuery.isLoading) {
-    return <p className="p-6 text-gray-500">Завантаження товарів…</p>
+    return <p className="p-6 text-gray-500">{t('loadingProducts')}</p>
   }
   if (productsQuery.isError || categoriesQuery.isError) {
     const err = productsQuery.error ?? categoriesQuery.error
     return (
       <p className="p-6 text-red-600">
-        Не вдалося завантажити товари: {String(err)}
+        {t('loadError', { error: String(err) })}
       </p>
     )
   }
@@ -274,10 +278,10 @@ function App() {
       return next
     })
 
-  // Breadcrumb trail for the selected category: Усі товари / …ancestors / self.
+  // Breadcrumb trail for the selected category: All products / …ancestors / self.
   const categoryCrumbs: Crumb[] = selectedCategory
     ? [
-        { label: 'Усі товари', onClick: () => selectCategory(null) },
+        { label: t('allProducts'), onClick: () => selectCategory(null) },
         ...(selectedCategory.ancestors ?? []).map((a) => ({
           label: a.name,
           onClick: () => selectCategory(a.id),
@@ -316,7 +320,7 @@ function App() {
                 : 'border-transparent text-gray-600 hover:bg-gray-50 hover:text-gray-900'
             }`}
           >
-            <span className="truncate">Усі товари</span>
+            <span className="truncate">{t('allProducts')}</span>
             <span className="ml-2 shrink-0 text-xs text-gray-400">
               {products.length}
             </span>
@@ -343,7 +347,7 @@ function App() {
                 {selectedCategory && <Breadcrumbs crumbs={categoryCrumbs} />}
               </div>
               <label className="flex shrink-0 items-center gap-2 text-sm text-gray-600">
-                <span>Сортування</span>
+                <span>{t('sort.label')}</span>
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as SortKey)}
@@ -351,7 +355,7 @@ function App() {
                 >
                   {SORT_OPTIONS.map((option) => (
                     <option key={option.value} value={option.value}>
-                      {option.label}
+                      {t(option.labelKey)}
                     </option>
                   ))}
                 </select>
@@ -360,7 +364,7 @@ function App() {
 
             {noPriceMatches ? (
               <p className="rounded-md border border-gray-200 p-6 text-center text-gray-500">
-                За обраним діапазоном цін товарів немає.
+                {t('noPriceMatches')}
               </p>
             ) : selectedCategoryId === null ? (
               <AllProductsView
@@ -377,7 +381,7 @@ function App() {
                   </h1>
                 )}
                 {categoryQuery.isLoading ? (
-                  <p className="text-gray-500">Завантаження…</p>
+                  <p className="text-gray-500">{t('common:loading')}</p>
                 ) : (
                   <CategoryGrid products={sortedCategoryProducts} />
                 )}
@@ -405,6 +409,7 @@ function AllProductsView({
   // it — instead of a slider per leaf/brand category. A product's root is the
   // first entry of its category's ancestor path (or the category itself when it
   // is already a root).
+  const { t } = useTranslation('catalog')
   const roots = categories.filter((c) => c.parent_id == null)
   const rootIdOf = (p: ProductOut) => p.category.ancestors?.[0]?.id ?? p.category.id
   const sections = roots
@@ -421,7 +426,7 @@ function AllProductsView({
     .filter((section) => section.items.length > 0)
 
   if (sections.length === 0) {
-    return <p className="text-gray-500">Товарів поки немає.</p>
+    return <p className="text-gray-500">{t('noProductsYet')}</p>
   }
 
   return (
@@ -455,23 +460,24 @@ function SearchResults({
     isError: boolean
   }
 }) {
+  const { t } = useTranslation('catalog')
   const results = search.data?.data ?? []
 
   return (
     <div>
       <h1 className="mb-1 text-xl font-semibold text-gray-900">
-        Результати пошуку: «{query}»
+        {t('search.title', { query })}
       </h1>
       <p className="mb-6 text-sm text-gray-500">
         {search.isLoading
-          ? 'Пошук…'
-          : `Знайдено товарів: ${results.length}`}
+          ? t('search.searching')
+          : t('search.found', { count: results.length })}
       </p>
 
       {search.isError ? (
-        <p className="text-red-600">Не вдалося виконати пошук.</p>
+        <p className="text-red-600">{t('search.error')}</p>
       ) : search.isLoading ? null : results.length === 0 ? (
-        <p className="text-gray-500">Нічого не знайдено.</p>
+        <p className="text-gray-500">{t('search.empty')}</p>
       ) : (
         <div className="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {results.map((product) => (
@@ -484,8 +490,9 @@ function SearchResults({
 }
 
 function CategoryGrid({ products }: { products: ProductOut[] }) {
+  const { t } = useTranslation('catalog')
   if (products.length === 0) {
-    return <p className="text-gray-500">У цій категорії немає товарів.</p>
+    return <p className="text-gray-500">{t('emptyCategory')}</p>
   }
   return (
     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">

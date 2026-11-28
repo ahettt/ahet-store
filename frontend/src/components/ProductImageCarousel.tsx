@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { productImageUrl } from '../api/http'
 
@@ -14,6 +15,7 @@ export function ProductImageCarousel({
   alt: string
   to: string
 }) {
+  const { t } = useTranslation('catalog')
   const urls = images
     .map((img) => productImageUrl(img))
     .filter((u): u is string => !!u)
@@ -49,7 +51,7 @@ export function ProductImageCarousel({
         </Link>
       ) : (
         <div className="flex h-full w-full items-center justify-center text-sm text-gray-400">
-          Немає зображення
+          {t('gallery.noImage')}
         </div>
       )}
 
@@ -58,7 +60,7 @@ export function ProductImageCarousel({
           <button
             type="button"
             onClick={(e) => step(e, -1)}
-            aria-label="Попереднє зображення"
+            aria-label={t('gallery.previous')}
             className="absolute left-1.5 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-gray-700 shadow-sm ring-1 ring-gray-200 backdrop-blur transition hover:bg-white"
           >
             <Chevron dir="left" />
@@ -66,7 +68,7 @@ export function ProductImageCarousel({
           <button
             type="button"
             onClick={(e) => step(e, 1)}
-            aria-label="Наступне зображення"
+            aria-label={t('gallery.next')}
             className="absolute right-1.5 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-gray-700 shadow-sm ring-1 ring-gray-200 backdrop-blur transition hover:bg-white"
           >
             <Chevron dir="right" />
@@ -77,7 +79,7 @@ export function ProductImageCarousel({
                 key={i}
                 type="button"
                 onClick={(e) => jump(e, i)}
-                aria-label={`Зображення ${i + 1}`}
+                aria-label={t('gallery.image', { n: i + 1 })}
                 className={`h-1.5 rounded-full ring-1 ring-black/5 transition-all ${
                   i === safeIndex ? 'w-4 bg-white' : 'w-1.5 bg-white/60'
                 }`}

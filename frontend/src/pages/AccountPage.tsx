@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import { roleLabel } from '../lib/roles'
@@ -9,12 +10,13 @@ import { PersonalInfoTab } from './account/PersonalInfoTab'
 import { SecurityTab } from './account/SecurityTab'
 import { ViewedTab } from './account/ViewedTab'
 
+// Labels live in account:page.tabs.<key>.
 const TABS = [
-  { key: 'profile', label: 'Особистий кабінет' },
-  { key: 'orders', label: 'Мої замовлення' },
-  { key: 'viewed', label: 'Історія переглядів' },
-  { key: 'comments', label: 'Мої коментарі' },
-  { key: 'security', label: 'Безпека & 2FA' },
+  { key: 'profile' },
+  { key: 'orders' },
+  { key: 'viewed' },
+  { key: 'comments' },
+  { key: 'security' },
 ]
 
 // Support staff use a stripped-down account: only their profile name — no
@@ -22,6 +24,7 @@ const TABS = [
 const STAFF_TAB_KEYS = new Set(['profile'])
 
 export function AccountPage() {
+  const { t } = useTranslation('account')
   const navigate = useNavigate()
   const { user, isLoading, logout } = useAuth()
   const [searchParams, setSearchParams] = useSearchParams()
@@ -30,13 +33,13 @@ export function AccountPage() {
     if (!isLoading && !user) navigate('/login')
   }, [isLoading, user, navigate])
 
-  if (isLoading) return <p className="p-6 text-gray-500">Завантаження…</p>
+  if (isLoading) return <p className="p-6 text-gray-500">{t('common.loading')}</p>
   if (!user) return null
 
-  const tabs = user.is_staff ? TABS.filter((t) => STAFF_TAB_KEYS.has(t.key)) : TABS
+  const tabs = user.is_staff ? TABS.filter((tab) => STAFF_TAB_KEYS.has(tab.key)) : TABS
   const requested = searchParams.get('tab') ?? 'profile'
   // Fall back to the first visible tab if the URL asks for a hidden one.
-  const active = tabs.some((t) => t.key === requested) ? requested : tabs[0].key
+  const active = tabs.some((tab) => tab.key === requested) ? requested : tabs[0].key
 
   const selectTab = (key: string) =>
     setSearchParams((prev) => {
@@ -50,7 +53,7 @@ export function AccountPage() {
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-bold text-gray-900">Мій акаунт</h1>
+            <h1 className="text-2xl font-bold text-gray-900">{t('page.title')}</h1>
             {roleLabel(user) && (
               <span className="rounded-full bg-red-600 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-white">
                 {roleLabel(user)}
@@ -65,7 +68,7 @@ export function AccountPage() {
               to="/support/admin"
               className="flex items-center justify-center gap-2 rounded-lg bg-gray-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-gray-700"
             >
-              Відкрити панель підтримки →
+              {t('page.openSupportPanel')} →
             </Link>
           ) : (
             <BonusCard balance={user.bonus_balance ?? 0} />
@@ -88,7 +91,7 @@ export function AccountPage() {
                     : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
                 }`}
               >
-                {tab.label}
+                {t(`page.tabs.${tab.key}`)}
               </button>
             ))}
             {/* Customers reach their wishlist and their own chat here. */}
@@ -97,7 +100,7 @@ export function AccountPage() {
                 to="/wishlist"
                 className="whitespace-nowrap rounded-md px-3 py-2 text-left text-sm text-gray-600 transition hover:bg-gray-50 hover:text-gray-900 md:mt-2 md:border-t md:border-gray-100 md:pt-3"
               >
-                Моє обране
+                {t('page.wishlist')}
               </Link>
             )}
             {!user.is_staff && (
@@ -105,7 +108,7 @@ export function AccountPage() {
                 to="/me/support"
                 className="whitespace-nowrap rounded-md px-3 py-2 text-left text-sm text-gray-600 transition hover:bg-gray-50 hover:text-gray-900 md:mt-2 md:border-t md:border-gray-100 md:pt-3"
               >
-                Підтримка
+                {t('page.support')}
               </Link>
             )}
             {user.is_staff && (
@@ -113,7 +116,7 @@ export function AccountPage() {
                 to="/support/admin"
                 className="whitespace-nowrap rounded-md px-3 py-2 text-left text-sm font-medium text-red-700 transition hover:bg-red-50"
               >
-                Панель підтримки
+                {t('page.supportPanel')}
               </Link>
             )}
             <button
@@ -124,7 +127,7 @@ export function AccountPage() {
               }}
               className="whitespace-nowrap rounded-md px-3 py-2 text-left text-sm text-gray-600 transition hover:bg-gray-50 hover:text-red-600 md:mt-2 md:border-t md:border-gray-100 md:pt-3"
             >
-              Вийти
+              {t('page.signOut')}
             </button>
           </nav>
         </aside>

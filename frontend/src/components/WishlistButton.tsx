@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import { useToast } from '../hooks/useToast'
@@ -23,6 +24,7 @@ export function WishlistButton({
   size?: Size
   className?: string
 }) {
+  const { t } = useTranslation('catalog')
   const { user } = useAuth()
   const navigate = useNavigate()
   const { showToast } = useToast()
@@ -38,7 +40,7 @@ export function WishlistButton({
     e.preventDefault()
     e.stopPropagation()
     if (!user) {
-      showToast('Будь ласка, увійдіть, щоб додати товар до обраного')
+      showToast(t('wishlist.signInFirst'))
       navigate('/login')
       return
     }
@@ -50,8 +52,8 @@ export function WishlistButton({
       type="button"
       onClick={handleClick}
       aria-pressed={favorite}
-      aria-label={favorite ? 'Видалити з обраного' : 'Додати до обраного'}
-      title={favorite ? 'В обраному' : 'Додати до обраного'}
+      aria-label={favorite ? t('wishlist.remove') : t('wishlist.add')}
+      title={favorite ? t('wishlist.inList') : t('wishlist.add')}
       className={`inline-flex items-center justify-center rounded-full bg-white/90 shadow-sm ring-1 ring-gray-200 backdrop-blur transition hover:bg-white hover:ring-gray-300 ${dims.button} ${className}`}
     >
       <svg

@@ -1,0 +1,36 @@
+{
+  "loading": "Loading…",
+  "close": "Close",
+  "cancel": "Cancel",
+  "send": "Send",
+  "sending": "Sending…",
+  "saving": "Saving…",
+  "home": "Home",
+  "collapse": "Collapse",
+  "expand": "Expand",
+  "breadcrumbs": "Breadcrumb",
+  "bonusPlus_one": "+{{count}} bonus point",
+  "bonusPlus_other": "+{{count}} bonus points",
+  "header": {
+    "cart": "Cart",
+    "wishlist": "Wishlist",
+    "supportPanel": "Support panel",
+    "themeToLight": "Switch to light theme",
+    "themeToDark": "Switch to dark theme",
+    "themeLight": "Light theme",
+    "themeDark": "Dark theme",
+    "signIn": "Sign in"
+  },
+  "impersonation": {
+    "banner": "Viewing as customer <strong>{{name}}</strong>. Checkout is disabled.",
+    "exit": "Exit customer view"
+  },
+  "password": {
+    "hide": "Hide password",
+    "show": "Show password"
+  },
+  "roles": {
+    "lead": "Support team lead",
+    "operator": "Support operator"
+  }
+}

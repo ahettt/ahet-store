@@ -1,0 +1,246 @@
+{
+  "loading": "Завантаження…",
+  "page": {
+    "title": "Панель підтримки",
+    "backToAccount": "← Кабінет",
+    "tabs": {
+      "analytics": "Аналітика",
+      "products": "Товари",
+      "chats": "Чати",
+      "comments": "Позначені коментарі",
+      "macros": "Макроси",
+      "approvals": "Запити",
+      "staff": "Оператори",
+      "audit": "Журнал",
+      "ownerOnly": "Лише для тімліда"
+    }
+  },
+  "priority": {
+    "label": "Пріоритет",
+    "tooltip": "Пріоритет: {{label}}",
+    "low": "Низький",
+    "normal": "Звичайний",
+    "high": "Високий",
+    "urgent": "Терміновий"
+  },
+  "quickReplies": {
+    "askOrder": "Вітаю! Уточніть, будь ласка, номер вашого замовлення.",
+    "forwarded": "Дякуємо за звернення! Передав ваше питання спеціалісту.",
+    "resolved": "Питання вирішено. Гарного дня! 🙂"
+  },
+  "assign": {
+    "assigned": "Призначено:",
+    "unassigned": "Не призначено",
+    "takeIt": "Взяти собі",
+    "assignTo": "Призначити…"
+  },
+  "status": {
+    "toggleTitle": "Перемкнути доступність",
+    "away": "Відійшов",
+    "online": "Онлайн"
+  },
+  "chats": {
+    "archive": "Архів",
+    "tickets": "Звернення",
+    "backToActive": "← Активні",
+    "searchPlaceholder": "Пошук: клієнт, ID, оператор…",
+    "empty": "Поки що порожньо",
+    "overdueSla": "Прострочено (SLA)",
+    "overdue": "Прострочено",
+    "assignedTo": "Призначено: {{name}}",
+    "selectTicket": "Оберіть звернення зі списку",
+    "closed": "Закрито",
+    "typing": "{{name}} друкує…",
+    "viewing": "{{name}} переглядає цей чат",
+    "impersonateTitle": "Переглянути магазин очима клієнта",
+    "impersonate": "Увійти як клієнт",
+    "close": "Закрити",
+    "cancelBonus": "Скасувати нарахування",
+    "internalNote": "Внутрішня нотатка",
+    "noMessages": "Повідомлень немає",
+    "macroTitle": "Макрос: {{title}}",
+    "internalToggle": "Внутрішня нотатка (не видно клієнту)",
+    "internalPlaceholder": "Внутрішня нотатка для команди…",
+    "replyPlaceholder": "Відповідь від імені ahetStore…",
+    "addNote": "Додати нотатку",
+    "send": "Надіслати",
+    "actionPending": "Надіслано тімліду на підтвердження",
+    "actionDone": "Виконано ✓"
+  },
+  "actionBar": {
+    "bonuses": "Бонуси",
+    "amountPlaceholder": "к-сть (макс {{max}})",
+    "ok": "OK"
+  },
+  "analytics": {
+    "revenueTotal": "Дохід (всього)",
+    "revenueMonth": "Дохід (цей місяць)",
+    "averageOrder": "Середній чек",
+    "orders": "Замовлень",
+    "topSales": "Топ-5 продажів",
+    "noSales": "Ще немає продажів",
+    "unitsSold": "{{count}} шт",
+    "slaTitle": "Підтримка (SLA)",
+    "open": "Відкрито",
+    "closed": "Закрито",
+    "overdue": "Прострочено",
+    "satisfaction": "Задоволеність",
+    "lowStock": "Замало на складі (< 5)",
+    "allStocked": "Усі товари в достатку",
+    "unitsLeft": "{{count}} шт",
+    "myStats": "Мої показники",
+    "closedTickets": "Закрито звернень",
+    "commentsResolved": "Вирішено коментарів",
+    "avgResolution": "Сер. час вирішення",
+    "hours": "{{count}} год",
+    "trending": "Що зараз в тренді",
+    "trendingHint": "Шпаргалка для продажів — рекомендуйте ці товари.",
+    "views": "Перегляди",
+    "cartAdds": "Додавання в кошик",
+    "purchases": "Покупки"
+  },
+  "approvals": {
+    "empty": "Немає запитів на підтвердження",
+    "grant_one": "Нарахувати {{count}} бонус",
+    "grant_few": "Нарахувати {{count}} бонуси",
+    "grant_many": "Нарахувати {{count}} бонусів",
+    "grant_other": "Нарахувати {{count}} бонусу",
+    "requestFrom": "Запит від",
+    "customer": "клієнт {{name}}",
+    "approve": "Підтвердити",
+    "reject": "Відхилити"
+  },
+  "audit": {
+    "empty": "Журнал порожній",
+    "columns": {
+      "time": "Час",
+      "admin": "Адмін",
+      "action": "Дія",
+      "customer": "Клієнт",
+      "details": "Деталі"
+    },
+    "actions": {
+      "impersonate_start": "Почав перегляд від імені",
+      "impersonate_end": "Завершив перегляд від імені",
+      "tag_add": "Додав тег",
+      "tag_remove": "Прибрав тег",
+      "grant_bonuses": "Нарахував бонуси",
+      "cancel_bonuses": "Скасував бонуси",
+      "generate_coupon": "Згенерував промокод",
+      "close_ticket": "Закрив звернення",
+      "block_user": "Заблокував клієнта",
+      "unblock_user": "Розблокував клієнта",
+      "block_staff": "Заблокував оператора",
+      "unblock_staff": "Розблокував оператора"
+    },
+    "bonuses_one": "{{count}} бонус",
+    "bonuses_few": "{{count}} бонуси",
+    "bonuses_many": "{{count}} бонусів",
+    "bonuses_other": "{{count}} бонусу"
+  },
+  "customer": {
+    "justNow": "щойно",
+    "minutesAgo": "{{count}} хв тому",
+    "hoursAgo": "{{count}} год тому",
+    "daysAgo": "{{count}} дн тому",
+    "orderStatus": {
+      "new": "Новий",
+      "processing": "Обробка",
+      "shipped": "Відправлено",
+      "delivered": "Доставлено",
+      "cancelled": "Скасовано"
+    },
+    "customerId": "ID клієнта",
+    "online": "В мережі",
+    "lastSeen": "Був(ла) {{time}}",
+    "noData": "Немає даних",
+    "blocked": "Клієнта заблоковано",
+    "tags": "Теги клієнта",
+    "removeTag": "Прибрати {{label}}",
+    "addTag": "+ тег",
+    "noTags": "Немає доступних тегів",
+    "recentOrders": "Останні замовлення",
+    "noOrders": "Замовлень немає",
+    "orderNumber": "№{{id}}",
+    "items": "{{count}} тов.",
+    "moderation": "Модерація",
+    "unblock": "Розблокувати клієнта",
+    "block7Days": "Заблокувати на 7 днів",
+    "blockForever": "Заблокувати назавжди"
+  },
+  "macros": {
+    "newMacro": "Новий макрос",
+    "titlePlaceholder": "Назва",
+    "contentPlaceholder": "Текст. Змінні: {first_name}, {username}",
+    "add": "Додати",
+    "empty": "Ще немає макросів",
+    "save": "Зберегти",
+    "cancel": "Скасувати",
+    "edit": "Змінити",
+    "delete": "Видалити"
+  },
+  "metrics": {
+    "closedTickets": "Закрито звернень",
+    "commentsResolved": "Вирішено коментарів",
+    "positiveRatings": "Позитивних оцінок",
+    "noRatings": "ще немає оцінок",
+    "totalRatings": "Всього оцінок"
+  },
+  "products": {
+    "columns": {
+      "title": "Назва",
+      "price": "Ціна",
+      "stock": "Залишок",
+      "views": "Перегляди",
+      "sales": "Продажі",
+      "popularity": "Популярність",
+      "trend": "Тренд"
+    },
+    "count_one": "{{count}} товар",
+    "count_few": "{{count}} товари",
+    "count_many": "{{count}} товарів",
+    "count_other": "{{count}} товару",
+    "editHintPriceStock": "клік по клітинці «Ціна»/«Залишок» — швидке редагування",
+    "editHintStock": "клік по клітинці «Залишок» — швидке редагування",
+    "sortByPopularity": "Сортувати за популярністю",
+    "units": "{{count}} шт",
+    "edit": "Редагувати",
+    "hot": "Hot",
+    "cold": "Cold"
+  },
+  "staff": {
+    "columns": {
+      "operator": "Оператор",
+      "role": "Роль",
+      "availability": "Доступність",
+      "closed": "Закрито",
+      "comments": "Коментарі",
+      "rating": "Рейтинг",
+      "status": "Статус"
+    },
+    "roleLead": "Тімлід",
+    "roleOperator": "Оператор",
+    "active": "Активний",
+    "blocked": "Заблокований",
+    "block": "Заблокувати",
+    "unblock": "Розблокувати"
+  },
+  "tagged": {
+    "empty": "Немає позначених коментарів — черга порожня",
+    "resolved": "Вирішено",
+    "replyPlaceholder": "Відповісти публічно…",
+    "reply": "Відповісти"
+  },
+  "userChat": {
+    "endConfirm": "Завершити чат?",
+    "yes": "Так",
+    "cancel": "Скасувати",
+    "end": "Завершити чат",
+    "empty": "Напишіть нам — ми на зв'язку!",
+    "rate": "Оцініть підтримку:",
+    "good": "Добре",
+    "bad": "Погано",
+    "placeholder": "Ваше повідомлення…",
+    "send": "Надіслати"
+  }
+}

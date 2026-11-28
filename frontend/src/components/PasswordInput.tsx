@@ -1,4 +1,5 @@
 import { useState, type InputHTMLAttributes } from 'react'
+import { useTranslation } from 'react-i18next'
 
 // A password field with a show/hide (eye) toggle that turns the dots into
 // readable letters. Drop-in for any <input type="password">; forwards all the
@@ -7,6 +8,7 @@ export function PasswordInput({
   className = '',
   ...props
 }: InputHTMLAttributes<HTMLInputElement>) {
+  const { t } = useTranslation()
   const [visible, setVisible] = useState(false)
 
   return (
@@ -21,8 +23,8 @@ export function PasswordInput({
         // Not part of the tab order — it's an assist, not a form control.
         tabIndex={-1}
         onClick={() => setVisible((v) => !v)}
-        aria-label={visible ? 'Сховати пароль' : 'Показати пароль'}
-        title={visible ? 'Сховати пароль' : 'Показати пароль'}
+        aria-label={visible ? t('password.hide') : t('password.show')}
+        title={visible ? t('password.hide') : t('password.show')}
         aria-pressed={visible}
         className="absolute inset-y-0 right-0 flex items-center px-3 text-gray-400 transition hover:text-brand"
       >

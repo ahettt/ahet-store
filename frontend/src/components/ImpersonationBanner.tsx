@@ -1,3 +1,4 @@
+import { Trans, useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { useEndImpersonation } from '../api/generated/support/support'
 import { useAuth } from '../hooks/useAuth'
@@ -7,6 +8,7 @@ import { stopImpersonation } from '../lib/impersonation'
 // Persistent banner shown while a staff member is viewing the storefront as a
 // customer, with a one-click exit back to the Helpdesk.
 export function ImpersonationBanner() {
+  const { t } = useTranslation()
   const { name, active } = useImpersonation()
   const { refreshUser } = useAuth()
   const navigate = useNavigate()
@@ -24,14 +26,19 @@ export function ImpersonationBanner() {
   return (
     <div className="sticky top-0 z-[70] flex items-center justify-center gap-3 bg-amber-500 px-4 py-2 text-sm font-medium text-white">
       <span>
-        Режим перегляду від імені клієнта: <strong>{name}</strong> — оформлення замовлень вимкнено
+        <Trans
+          t={t}
+          i18nKey="impersonation.banner"
+          values={{ name }}
+          components={{ strong: <strong /> }}
+        />
       </span>
       <button
         type="button"
         onClick={exit}
         className="rounded-md bg-white/20 px-3 py-1 text-xs font-semibold transition hover:bg-white/30"
       >
-        Вийти з режиму
+        {t('impersonation.exit')}
       </button>
     </div>
   )

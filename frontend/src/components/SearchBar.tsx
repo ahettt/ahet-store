@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { useGetSuggestions } from '../api/generated/catalog/catalog'
 import { useDebouncedValue } from '../hooks/useDebouncedValue'
@@ -8,6 +9,7 @@ const MAX_RECENT = 5
 const MAX_SUGGESTIONS = 10
 
 export function SearchBar() {
+  const { t } = useTranslation('catalog')
   const navigate = useNavigate()
   const { history, addSearch } = useSearchHistory()
 
@@ -77,15 +79,15 @@ export function SearchBar() {
           onKeyDown={(e) => {
             if (e.key === 'Escape') setOpen(false)
           }}
-          placeholder="Пошук товарів…"
-          aria-label="Пошук товарів"
+          placeholder={t('searchBar.placeholder')}
+          aria-label={t('searchBar.label')}
           className="w-full rounded-md border border-gray-300 bg-gray-50 py-2 pl-9 pr-24 text-sm text-gray-900 placeholder:text-gray-400 focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20"
         />
         <button
           type="submit"
           className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md bg-brand px-3 py-1.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-dark"
         >
-          Знайти
+          {t('searchBar.submit')}
         </button>
       </form>
 
@@ -94,7 +96,7 @@ export function SearchBar() {
           {recent.length > 0 && (
             <div>
               <p className="px-3 py-1 text-xs font-semibold uppercase tracking-wide text-gray-400">
-                Нещодавні
+                {t('searchBar.recent')}
               </p>
               {recent.map((item) => (
                 <button
@@ -129,7 +131,7 @@ export function SearchBar() {
           {suggestions.length > 0 && (
             <div>
               <p className="px-3 py-1 text-xs font-semibold uppercase tracking-wide text-gray-400">
-                Підказки
+                {t('searchBar.suggestions')}
               </p>
               {suggestions.map((s) => (
                 <button
@@ -155,7 +157,7 @@ export function SearchBar() {
                   <span className="truncate">{s.text}</span>
                   {s.type === 'category' && (
                     <span className="ml-auto shrink-0 rounded bg-gray-100 px-1.5 py-0.5 text-xs text-gray-500">
-                      категорія
+                      {t('searchBar.category')}
                     </span>
                   )}
                 </button>

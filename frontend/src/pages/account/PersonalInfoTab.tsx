@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { getProfile, updateProfile } from '../../api/generated/accounts/accounts'
 import { useAuth } from '../../hooks/useAuth'
 
@@ -21,6 +22,7 @@ const EMPTY: Form = {
 }
 
 export function PersonalInfoTab({ nameOnly = false }: { nameOnly?: boolean }) {
+  const { t } = useTranslation('account')
   const { refreshUser } = useAuth()
   const [form, setForm] = useState<Form>(EMPTY)
   const [loading, setLoading] = useState(true)
@@ -64,36 +66,34 @@ export function PersonalInfoTab({ nameOnly = false }: { nameOnly?: boolean }) {
       setSaved(true)
       await refreshUser() // header / review author names reflect the new name/email
     } catch {
-      setError('Не вдалося зберегти. Можливо, цей email вже використовується.')
+      setError(t('profile.saveFailed'))
     } finally {
       setSaving(false)
     }
   }
 
-  if (loading) return <p className="text-gray-500">Завантаження…</p>
+  if (loading) return <p className="text-gray-500">{t('common.loading')}</p>
 
   return (
     <div>
       <h2 className="mb-1 text-lg font-semibold text-gray-900">
-        {nameOnly ? 'Ваше ім’я' : 'Особисті дані'}
+        {nameOnly ? t('profile.staffTitle') : t('profile.title')}
       </h2>
       <p className="mb-5 text-sm text-gray-500">
-        {nameOnly
-          ? 'Ім’я, яке бачать колеги у робочому просторі підтримки.'
-          : 'Ці дані автоматично підставляються під час оформлення замовлення.'}
+        {nameOnly ? t('profile.staffHint') : t('profile.hint')}
       </p>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Ім'я" value={form.first_name} onChange={set('first_name')} />
-          <Field label="Прізвище" value={form.last_name} onChange={set('last_name')} />
+          <Field label={t('profile.firstName')} value={form.first_name} onChange={set('first_name')} />
+          <Field label={t('profile.lastName')} value={form.last_name} onChange={set('last_name')} />
           {!nameOnly && (
             <>
-              <Field label="Email" type="email" value={form.email} onChange={set('email')} required />
-              <Field label="Телефон" value={form.phone_number} onChange={set('phone_number')} />
-              <Field label="Місто" value={form.city} onChange={set('city')} />
+              <Field label={t('profile.email')} type="email" value={form.email} onChange={set('email')} required />
+              <Field label={t('profile.phone')} value={form.phone_number} onChange={set('phone_number')} />
+              <Field label={t('profile.city')} value={form.city} onChange={set('city')} />
               <Field
-                label="Відділення пошти / Адреса"
+                label={t('profile.deliveryAddress')}
                 value={form.delivery_address}
                 onChange={set('delivery_address')}
               />
@@ -109,9 +109,9 @@ export function PersonalInfoTab({ nameOnly = false }: { nameOnly?: boolean }) {
             disabled={saving}
             className="w-fit rounded-md bg-gray-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-gray-700 disabled:opacity-60"
           >
-            {saving ? 'Збереження…' : 'Зберегти'}
+            {saving ? t('common.saving') : t('common.save')}
           </button>
-          {saved && <span className="text-sm text-green-600">Збережено ✓</span>}
+          {saved && <span className="text-sm text-green-600">{t('common.saved')} ✓</span>}
         </div>
       </form>
     </div>
