@@ -21,7 +21,7 @@ class TestDescendantSubquery:
 
     def test_excludes_sibling_subtree(self):
         root = Category.objects.create(name="Root", slug="root")
-        child = Category.objects.create(name="Child", slug="child", parent=root)
+        Category.objects.create(name="Child", slug="child", parent=root)
         other = Category.objects.create(name="Other", slug="other")
         other_child = Category.objects.create(name="OChild", slug="ochild", parent=other)
 

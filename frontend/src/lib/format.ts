@@ -1,11 +1,13 @@
 import type { ProductOut } from '../api/generated/onlineStoreAPI.schemas'
 
-// Formats a decimal string (as returned by the API) into a hryvnia price
-// string with two fraction digits. Shared by ProductCard and ProductDetail.
+// Formats a decimal string (as returned by the API) into a hryvnia price.
+// Whole amounts drop the ",00" (₴34 599); others keep kopecks (₴99,50).
 export function formatPrice(value: string): string {
-  return `₴${Number(value).toLocaleString(undefined, {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
+  const n = Number(value)
+  const cents = Number.isInteger(n) ? 0 : 2
+  return `₴${n.toLocaleString('uk-UA', {
+    minimumFractionDigits: cents,
+    maximumFractionDigits: cents,
   })}`
 }
 

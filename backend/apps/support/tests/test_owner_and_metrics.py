@@ -98,7 +98,7 @@ class TestMetrics:
 class TestStaffDossier:
     def test_lists_staff_with_roles(self, api, bearer, make_user):
         owner = make_user("owner", is_superuser=True, is_staff=True)
-        operator = make_user("op", is_staff=True)
+        make_user("op", is_staff=True)
         rows = api.get(f"{SUPPORT_BASE}/admin/staff", headers=bearer(owner)).json()
         by_username = {r["username"]: r for r in rows}
         assert by_username["owner"]["role"] == "owner"

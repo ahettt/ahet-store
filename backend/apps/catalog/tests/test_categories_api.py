@@ -23,7 +23,7 @@ class TestListCategories:
 
     def test_returns_tree_fields(self, api):
         root = Category.objects.create(name="Root", slug="root", description="d")
-        child = Category.objects.create(name="Child", slug="child", parent=root)
+        Category.objects.create(name="Child", slug="child", parent=root)
 
         by_slug = {c["slug"]: c for c in api.get(URL).json()}
         assert by_slug["root"]["parent_id"] is None
@@ -47,7 +47,7 @@ class TestListCategories:
     def test_ancestors_breadcrumbs_populated(self, api):
         root = Category.objects.create(name="Root", slug="root")
         child = Category.objects.create(name="Child", slug="child", parent=root)
-        grand = Category.objects.create(name="Grand", slug="grand", parent=child)
+        Category.objects.create(name="Grand", slug="grand", parent=child)
 
         by_slug = {c["slug"]: c for c in api.get(URL).json()}
         assert [a["name"] for a in by_slug["grand"]["ancestors"]] == ["Root", "Child"]

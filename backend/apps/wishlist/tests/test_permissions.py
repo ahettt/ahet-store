@@ -11,7 +11,6 @@ The app also documents (permissions.py) that staff accounts are employees who
 the cart's `add` endpoint — it never calls `forbid_staff`. That gap is captured
 as an xfail below.
 """
-import json
 import uuid
 
 import pytest

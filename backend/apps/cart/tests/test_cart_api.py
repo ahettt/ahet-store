@@ -13,7 +13,7 @@ from decimal import Decimal
 
 import pytest
 
-from apps.cart.models import Cart, CartItem
+from apps.cart.models import CartItem
 
 
 def _patch(api, path, data, headers):
