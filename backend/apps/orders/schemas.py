@@ -1,3 +1,4 @@
+from django.utils.translation import gettext
 from datetime import datetime
 from decimal import Decimal
 from typing import List
@@ -40,4 +41,4 @@ class OrderOut(Schema):
         from .models import STATUS_LABELS_UK
 
         status = obj["status"] if isinstance(obj, dict) else obj.status
-        return STATUS_LABELS_UK.get(status, status)
+        return gettext(STATUS_LABELS_UK[status]) if status in STATUS_LABELS_UK else status

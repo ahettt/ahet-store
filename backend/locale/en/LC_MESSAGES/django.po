@@ -1,0 +1,240 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-28 16:25+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+#: apps/accounts/api.py:106
+msgid "Вкажіть email"
+msgstr "Enter an email"
+
+#: apps/accounts/api.py:108
+msgid "Обліковий запис із таким email вже існує"
+msgstr "An account with this email already exists"
+
+#: apps/accounts/api.py:123
+msgid "Невірний email або пароль"
+msgstr "Wrong email or password"
+
+#: apps/accounts/api.py:177
+msgid "Недійсний токен Google"
+msgstr "Invalid Google token"
+
+#: apps/accounts/api.py:204
+msgid "Запит відхилено або протерміновано"
+msgstr "The request was declined or has expired"
+
+#: apps/accounts/api.py:234
+msgid "Код більше недійсний. Спробуйте увійти ще раз."
+msgstr "This code is no longer valid. Please sign in again."
+
+#: apps/accounts/api.py:238
+msgid "Код протерміновано. Спробуйте увійти ще раз."
+msgstr "The code has expired. Please sign in again."
+
+#: apps/accounts/api.py:242
+msgid "Забагато спроб. Спробуйте увійти ще раз."
+msgstr "Too many attempts. Please sign in again."
+
+#: apps/accounts/api.py:247
+msgid "Невірний код"
+msgstr "Wrong code"
+
+#: apps/accounts/api.py:264
+msgid "Спочатку підключіть Telegram"
+msgstr "Connect Telegram first"
+
+#: apps/accounts/api.py:267
+msgid "До акаунта не прив'язано email"
+msgstr "No email is linked to this account"
+
+#: apps/accounts/api.py:269
+msgid "Невідомий метод"
+msgstr "Unknown method"
+
+#: apps/accounts/api.py:285
+msgid "Недійсний токен оновлення"
+msgstr "Invalid refresh token"
+
+#: apps/accounts/api.py:288 apps/accounts/api.py:294
+msgid "Сесію завершено"
+msgstr "Your session has ended"
+
+#: apps/accounts/api.py:321
+msgid "Невірний поточний пароль"
+msgstr "Wrong current password"
+
+#: apps/accounts/api.py:359
+msgid "Недійсне посилання для відновлення пароля"
+msgstr "Invalid password reset link"
+
+#: apps/accounts/api.py:361
+msgid "Посилання недійсне або протерміноване"
+msgstr "The link is invalid or has expired"
+
+#: apps/accounts/profile_api.py:47
+msgid "Email службового акаунта змінити не можна"
+msgstr "A staff account email cannot be changed"
+
+#: apps/accounts/profile_api.py:49
+msgid "Цей email вже використовується"
+msgstr "This email is already in use"
+
+#: apps/analytics/api.py:29
+msgid "Доступ лише для тімліда"
+msgstr "Team lead access only"
+
+#: apps/analytics/api.py:36 apps/catalog/admin_api.py:19 apps/support/api.py:73
+msgid "Доступ лише для персоналу"
+msgstr "Staff access only"
+
+#: apps/analytics/api.py:38 apps/catalog/admin_api.py:21 apps/support/api.py:75
+msgid "Ваш акаунт заблоковано"
+msgstr "Your account is blocked"
+
+#: apps/cart/api.py:37
+msgid "Ця дія недоступна в режимі перегляду від імені клієнта"
+msgstr "Not available while viewing as a customer"
+
+#: apps/catalog/admin_api.py:70
+msgid "Ціну може змінювати лише тімлід"
+msgstr "Only the team lead can change prices"
+
+#: apps/catalog/admin_api.py:72
+msgid "Ціна не може бути від'ємною"
+msgstr "Price cannot be negative"
+
+#: apps/catalog/admin_api.py:77
+msgid "Кількість не може бути від'ємною"
+msgstr "Quantity cannot be negative"
+
+#: apps/core/permissions.py:12
+msgid "Службовим акаунтам ця дія недоступна"
+msgstr "Staff accounts cannot do this"
+
+#: apps/core/permissions.py:36
+msgid "Ваш акаунт заблоковано. Зверніться до підтримки."
+msgstr "Your account is blocked. Please contact support."
+
+#: apps/orders/api.py:41
+msgid "Оформлення недоступне в режимі перегляду від імені клієнта"
+msgstr "Checkout is not available while viewing as a customer"
+
+#: apps/orders/api.py:54
+msgid "Кошик порожній"
+msgstr "Your cart is empty"
+
+#: apps/orders/api.py:68
+#, python-brace-format
+msgid "Недостатньо товару: {title}"
+msgstr "Not enough stock: {title}"
+
+#: apps/orders/models.py:16
+msgid "Нове"
+msgstr "New"
+
+#: apps/orders/models.py:17
+msgid "Обробка"
+msgstr "Processing"
+
+#: apps/orders/models.py:18
+msgid "Відправлено"
+msgstr "Shipped"
+
+#: apps/orders/models.py:19
+msgid "Доставлено"
+msgstr "Delivered"
+
+#: apps/orders/models.py:20
+msgid "Скасовано"
+msgstr "Cancelled"
+
+#: apps/support/api.py:83
+msgid "Доступ лише для власника"
+msgstr "Owner access only"
+
+#: apps/support/api.py:167
+msgid "Немає активного звернення"
+msgstr "No open ticket"
+
+#: apps/support/api.py:199
+msgid "Немає закритих звернень для оцінки"
+msgstr "No closed tickets to rate"
+
+#: apps/support/api.py:212 apps/support/api.py:302
+msgid "Повідомлення порожнє"
+msgstr "The message is empty"
+
+#: apps/support/api.py:432
+msgid "Порожня назва тегу"
+msgstr "The tag name is empty"
+
+#: apps/support/api.py:489
+msgid "Заповніть назву та текст"
+msgstr "Fill in the title and the text"
+
+#: apps/support/api.py:580
+msgid "Вкажіть кількість бонусів"
+msgstr "Enter the number of bonus points"
+
+#: apps/support/api.py:582
+#, python-brace-format
+msgid "Максимум {count} бонусів на клієнта"
+msgstr "At most {count} bonus points per customer"
+
+#: apps/support/api.py:585
+msgid "Невідома дія"
+msgstr "Unknown action"
+
+#: apps/support/api.py:622 apps/support/api.py:643
+msgid "Запит вже опрацьовано"
+msgstr "This request has already been handled"
+
+#: apps/support/api.py:679
+msgid "Не можна імперсонувати службовий акаунт"
+msgstr "Staff accounts cannot be impersonated"
+
+#: apps/support/api.py:744
+msgid "Лише тімлід може призначати іншим операторам"
+msgstr "Only the team lead can assign tickets to other agents"
+
+#: apps/support/api.py:747
+msgid "Призначати можна лише оператора"
+msgstr "Tickets can only be assigned to an agent"
+
+#: apps/support/api.py:767
+msgid "Невідомий пріоритет"
+msgstr "Unknown priority"
+
+#: apps/support/api.py:787
+msgid "Немає що скасовувати"
+msgstr "Nothing to cancel"
+
+#: apps/support/api.py:840
+msgid "Не можна заблокувати власника"
+msgstr "The owner cannot be blocked"
+
+#: apps/support/api.py:866
+msgid "Не можна заблокувати службовий акаунт"
+msgstr "Staff accounts cannot be blocked"
+
+#: apps/support/schemas.py:47
+msgid "Користувач"
+msgstr "Customer"
+
+#: apps/support/schemas.py:78 apps/support/schemas.py:84
+#: apps/support/schemas.py:354
+msgid "(видалений)"
+msgstr "(deleted)"

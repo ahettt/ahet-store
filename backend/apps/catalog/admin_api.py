@@ -1,6 +1,7 @@
 from decimal import Decimal
 from typing import List, Optional
 
+from django.utils.translation import gettext
 from django.shortcuts import get_object_or_404
 from ninja import Router, Schema
 from ninja.errors import HttpError
@@ -15,9 +16,9 @@ router = Router(tags=["catalog-admin"])
 def _require_staff(request):
     user = request.auth
     if not (user.is_staff or user.is_superuser):
-        raise HttpError(403, "Доступ лише для персоналу")
+        raise HttpError(403, gettext("Доступ лише для персоналу"))
     if not user.is_active:
-        raise HttpError(403, "Ваш акаунт заблоковано")
+        raise HttpError(403, gettext("Ваш акаунт заблоковано"))
     return user
 
 
@@ -66,14 +67,14 @@ def staff_update_product(request, product_id: int, payload: ProductEditIn):
     fields = []
     if payload.price is not None:
         if not user.is_superuser:
-            raise HttpError(403, "Ціну може змінювати лише тімлід")
+            raise HttpError(403, gettext("Ціну може змінювати лише тімлід"))
         if payload.price < 0:
-            raise HttpError(400, "Ціна не може бути від'ємною")
+            raise HttpError(400, gettext("Ціна не може бути від'ємною"))
         product.price = payload.price
         fields.append("price")
     if payload.stock is not None:
         if payload.stock < 0:
-            raise HttpError(400, "Кількість не може бути від'ємною")
+            raise HttpError(400, gettext("Кількість не може бути від'ємною"))
         product.stock = payload.stock
         fields.append("stock")
     if fields:

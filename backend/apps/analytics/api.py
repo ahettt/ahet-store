@@ -1,3 +1,4 @@
+from django.utils.translation import gettext
 from django.db.models import (
     Avg,
     Count,
@@ -25,16 +26,16 @@ router = Router(tags=["analytics"])
 def _require_owner(request):
     # Financial data is Team-Lead-only (Principle of Least Privilege).
     if not request.auth.is_superuser:
-        raise HttpError(403, "Доступ лише для тімліда")
+        raise HttpError(403, gettext("Доступ лише для тімліда"))
     return request.auth
 
 
 def _require_staff(request):
     user = request.auth
     if not (user.is_staff or user.is_superuser):
-        raise HttpError(403, "Доступ лише для персоналу")
+        raise HttpError(403, gettext("Доступ лише для персоналу"))
     if not user.is_active:
-        raise HttpError(403, "Ваш акаунт заблоковано")
+        raise HttpError(403, gettext("Ваш акаунт заблоковано"))
     return user
 
 

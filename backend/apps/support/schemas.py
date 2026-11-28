@@ -2,6 +2,7 @@ from datetime import datetime
 from decimal import Decimal
 from typing import List, Optional
 
+from django.utils.translation import gettext
 from ninja import Schema
 
 from apps.reviews.schemas import ReviewReplyOut
@@ -43,7 +44,7 @@ class UserChatMessageOut(Schema):
             return SUPPORT_DISPLAY_NAME
         user = obj.sender
         if user is None:
-            return "Користувач"
+            return gettext("Користувач")
         return user.first_name or user.username
 
 
@@ -74,13 +75,13 @@ class AdminChatMessageOut(Schema):
 
     @staticmethod
     def resolve_sender_username(obj):
-        return obj.sender.username if obj.sender else "(видалений)"
+        return obj.sender.username if obj.sender else gettext("(видалений)")
 
     @staticmethod
     def resolve_sender_name(obj):
         user = obj.sender
         if user is None:
-            return "(видалений)"
+            return gettext("(видалений)")
         return user.first_name or user.username
 
 
@@ -350,7 +351,7 @@ class AuditLogOut(Schema):
 
     @staticmethod
     def resolve_admin_username(obj):
-        return obj.admin_user.username if obj.admin_user else "(видалений)"
+        return obj.admin_user.username if obj.admin_user else gettext("(видалений)")
 
     @staticmethod
     def resolve_target_username(obj):

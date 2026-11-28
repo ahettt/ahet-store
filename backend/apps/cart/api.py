@@ -1,6 +1,7 @@
 from decimal import Decimal
 from typing import Optional
 
+from django.utils.translation import gettext
 from django.db.models import F
 from django.shortcuts import get_object_or_404
 from ninja import Router
@@ -33,7 +34,7 @@ def _require_customer(request):
     # here too, or a staff member (or anyone with the public demo operator login)
     # could mutate a real customer's cart while "viewing as" them.
     if impersonator_id(request) is not None:
-        raise HttpError(403, "Ця дія недоступна в режимі перегляду від імені клієнта")
+        raise HttpError(403, gettext("Ця дія недоступна в режимі перегляду від імені клієнта"))
 
 
 def serialize_cart(cart: Optional[Cart]) -> dict:

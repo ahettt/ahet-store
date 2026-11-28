@@ -1,6 +1,7 @@
 from datetime import timedelta
 from typing import List
 
+from django.utils.translation import gettext
 from django.contrib.auth.models import User
 from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404
@@ -69,9 +70,9 @@ router = Router(tags=["support"])
 def _require_staff(request):
     user = request.auth
     if not (user.is_staff or user.is_superuser):
-        raise HttpError(403, "Доступ лише для персоналу")
+        raise HttpError(403, gettext("Доступ лише для персоналу"))
     if not user.is_active:  # blocked operators lose access immediately
-        raise HttpError(403, "Ваш акаунт заблоковано")
+        raise HttpError(403, gettext("Ваш акаунт заблоковано"))
     return user
 
 
@@ -79,7 +80,7 @@ def _require_owner(request):
     # Owner-only (superuser) — e.g. the audit log. Support Admins are excluded.
     user = request.auth
     if not user.is_superuser:
-        raise HttpError(403, "Доступ лише для власника")
+        raise HttpError(403, gettext("Доступ лише для власника"))
     return user
 
 
@@ -163,7 +164,7 @@ def close_my_chat(request):
     forbid_staff(request.auth)
     ticket = _user_open_ticket(request.auth)
     if ticket is None:
-        raise HttpError(400, "Немає активного звернення")
+        raise HttpError(400, gettext("Немає активного звернення"))
     last_staff_msg = (
         ticket.messages.filter(from_staff=True, sender__isnull=False)
         .order_by("-created_at")
@@ -195,7 +196,7 @@ def rate_support(request, payload: RatingIn):
         .first()
     )
     if ticket is None:
-        raise HttpError(400, "Немає закритих звернень для оцінки")
+        raise HttpError(400, gettext("Немає закритих звернень для оцінки"))
     SupportRating.objects.create(
         ticket=ticket, staff=ticket.closed_by, is_positive=payload.is_positive
     )
@@ -208,7 +209,7 @@ def send_my_message(request, payload: ChatMessageIn):
     forbid_blocked(request.auth)  # blocked customers can't open tickets
     text = payload.text.strip()
     if not text:
-        raise HttpError(400, "Повідомлення порожнє")
+        raise HttpError(400, gettext("Повідомлення порожнє"))
 
     ticket = _user_open_ticket(request.auth)
     is_new_ticket = ticket is None
@@ -298,7 +299,7 @@ def get_ticket(request, ticket_id: int):
 def reply_ticket(request, ticket_id: int, payload: ChatMessageIn):
     staff = _require_staff(request)
     if not payload.text.strip():
-        raise HttpError(400, "Повідомлення порожнє")
+        raise HttpError(400, gettext("Повідомлення порожнє"))
     ticket = get_object_or_404(SupportTicket, id=ticket_id)
     ChatMessage.objects.create(
         ticket=ticket, sender=staff, from_staff=True, text=payload.text,
@@ -428,7 +429,7 @@ def create_tag(request, payload: TagCreateIn):
     _require_staff(request)
     label = payload.label.strip()
     if not label:
-        raise HttpError(400, "Порожня назва тегу")
+        raise HttpError(400, gettext("Порожня назва тегу"))
     tag, _ = CustomerTag.objects.get_or_create(
         label=label, defaults={"color": payload.color or "#6b7280"}
     )
@@ -485,7 +486,7 @@ def list_macros(request):
 def create_macro(request, payload: MacroIn):
     staff = _require_staff(request)
     if not payload.title.strip() or not payload.content.strip():
-        raise HttpError(400, "Заповніть назву та текст")
+        raise HttpError(400, gettext("Заповніть назву та текст"))
     return SupportMacro.objects.create(
         title=payload.title.strip(), content=payload.content, created_by=staff
     )
@@ -576,12 +577,12 @@ def ticket_action(request, ticket_id: int, payload: ChatActionIn):
     if payload.type == "grant_bonuses":
         amount = payload.amount
         if amount <= 0:
-            raise HttpError(400, "Вкажіть кількість бонусів")
+            raise HttpError(400, gettext("Вкажіть кількість бонусів"))
         if amount > MAX_GRANT_BONUSES:
-            raise HttpError(400, f"Максимум {MAX_GRANT_BONUSES} бонусів на клієнта")
+            raise HttpError(400, gettext("Максимум {count} бонусів на клієнта").format(count=MAX_GRANT_BONUSES))
         needs_approval = not staff.is_superuser and amount > AUTO_APPROVE_BONUSES
     else:
-        raise HttpError(400, "Невідома дія")
+        raise HttpError(400, gettext("Невідома дія"))
 
     if needs_approval:
         ActionApproval.objects.create(
@@ -618,7 +619,7 @@ def approve_action(request, approval_id: int):
         ActionApproval.objects.select_related("ticket__user", "requested_by"), id=approval_id
     )
     if appr.status != ActionApproval.PENDING:
-        raise HttpError(400, "Запит вже опрацьовано")
+        raise HttpError(400, gettext("Запит вже опрацьовано"))
     # Execute crediting the original requester (their action, lead-approved).
     _execute_chat_action(appr.requested_by, appr.ticket, appr.action_type, appr.amount)
     appr.status = ActionApproval.APPROVED
@@ -639,7 +640,7 @@ def reject_action(request, approval_id: int):
     owner = _require_owner(request)
     appr = get_object_or_404(ActionApproval, id=approval_id)
     if appr.status != ActionApproval.PENDING:
-        raise HttpError(400, "Запит вже опрацьовано")
+        raise HttpError(400, gettext("Запит вже опрацьовано"))
     appr.status = ActionApproval.REJECTED
     appr.decided_by = owner
     appr.decided_at = timezone.now()
@@ -675,7 +676,7 @@ def impersonate_user(request, user_id: int):
     staff = _require_staff(request)
     target = get_object_or_404(User, id=user_id)
     if is_staff_user(target):
-        raise HttpError(400, "Не можна імперсонувати службовий акаунт")
+        raise HttpError(400, gettext("Не можна імперсонувати службовий акаунт"))
 
     session = ImpersonationSession.objects.create(staff=staff, target_user=target)
     # Short-lived storefront token carrying the impersonation claim; the checkout
@@ -740,10 +741,10 @@ def assign_ticket(request, ticket_id: int, payload: AssignTicketIn):
     else:
         # Only the Team Lead can assign a ticket to someone other than themselves.
         if not staff.is_superuser and payload.operator_id != staff.id:
-            raise HttpError(403, "Лише тімлід може призначати іншим операторам")
+            raise HttpError(403, gettext("Лише тімлід може призначати іншим операторам"))
         target = get_object_or_404(User, id=payload.operator_id)
         if not is_staff_user(target):
-            raise HttpError(400, "Призначати можна лише оператора")
+            raise HttpError(400, gettext("Призначати можна лише оператора"))
 
     ticket.assigned_to = target
     ticket.save(update_fields=["assigned_to", "updated_at"])
@@ -763,7 +764,7 @@ def assign_ticket(request, ticket_id: int, payload: AssignTicketIn):
 def set_priority(request, ticket_id: int, payload: PriorityIn):
     staff = _require_staff(request)
     if payload.priority not in dict(SupportTicket.PRIORITY_CHOICES):
-        raise HttpError(400, "Невідомий пріоритет")
+        raise HttpError(400, gettext("Невідомий пріоритет"))
     ticket = get_object_or_404(SupportTicket.objects.select_related("user"), id=ticket_id)
     ticket.priority = payload.priority
     ticket.save(update_fields=["priority", "updated_at"])
@@ -783,7 +784,7 @@ def cancel_bonus(request, ticket_id: int, payload: CancelBonusIn):
     msg = get_object_or_404(ChatMessage, id=payload.message_id, ticket=ticket)
     meta = msg.meta or {}
     if meta.get("action") != "grant_bonuses" or meta.get("reversed"):
-        raise HttpError(400, "Немає що скасовувати")
+        raise HttpError(400, gettext("Немає що скасовувати"))
 
     amount = int(meta.get("amount", 0))
     profile, _ = Profile.objects.get_or_create(user=ticket.user)
@@ -836,7 +837,7 @@ def block_staff(request, user_id: int):
     owner = _require_owner(request)
     target = get_object_or_404(User, id=user_id)
     if target.is_superuser or target.id == owner.id:
-        raise HttpError(400, "Не можна заблокувати власника")
+        raise HttpError(400, gettext("Не можна заблокувати власника"))
     target.is_active = False
     target.save(update_fields=["is_active"])
     log_admin_action(owner, "block_staff", target_user=target)
@@ -862,7 +863,7 @@ def block_user(request, user_id: int, payload: BlockUserIn):
     owner = _require_owner(request)
     target = get_object_or_404(User, id=user_id)
     if is_staff_user(target):
-        raise HttpError(400, "Не можна заблокувати службовий акаунт")
+        raise HttpError(400, gettext("Не можна заблокувати службовий акаунт"))
     profile, _ = Profile.objects.get_or_create(user=target)
     profile.blocked_permanent = payload.permanent
     profile.blocked_until = (

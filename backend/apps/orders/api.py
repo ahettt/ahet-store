@@ -1,6 +1,7 @@
 from decimal import Decimal
 from typing import List
 
+from django.utils.translation import gettext
 from django.db import models, transaction
 from django.shortcuts import get_object_or_404
 from ninja import Router
@@ -37,7 +38,7 @@ def checkout(request, payload: CheckoutIn):
     forbid_blocked(user)  # blocked customers can't order
     if impersonator_id(request) is not None:
         # A staff member viewing as this customer — debugging only, no real orders.
-        raise HttpError(403, "Оформлення недоступне в режимі перегляду від імені клієнта")
+        raise HttpError(403, gettext("Оформлення недоступне в режимі перегляду від імені клієнта"))
     sid = get_session_id(request)
 
     # Everything runs in one atomic block: stock validation, order creation,
@@ -50,7 +51,7 @@ def checkout(request, payload: CheckoutIn):
             else []
         )
         if not items:
-            raise HttpError(400, "Кошик порожній")
+            raise HttpError(400, gettext("Кошик порожній"))
 
         # Lock the product rows (sorted ids → stable order, no deadlocks) so a
         # concurrent checkout can't oversell: the second waits, then re-reads the
@@ -64,7 +65,7 @@ def checkout(request, payload: CheckoutIn):
         for item in items:
             product = locked[item.product_id]
             if product.stock < item.quantity:
-                raise HttpError(409, f"Недостатньо товару: {product.title}")
+                raise HttpError(409, gettext("Недостатньо товару: {title}").format(title=product.title))
 
         order = Order.objects.create(
             session_id=sid,

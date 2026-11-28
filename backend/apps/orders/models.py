@@ -1,3 +1,4 @@
+from django.utils.translation import gettext_noop
 from django.db import models
 
 
@@ -12,11 +13,11 @@ STATUS_CANCELLED = "cancelled"
 STATUS_FLOW = [STATUS_NEW, STATUS_PROCESSING, STATUS_SHIPPED, STATUS_DELIVERED]
 
 STATUS_LABELS_UK = {
-    STATUS_NEW: "Нове",
-    STATUS_PROCESSING: "Обробка",
-    STATUS_SHIPPED: "Відправлено",
-    STATUS_DELIVERED: "Доставлено",
-    STATUS_CANCELLED: "Скасовано",
+    STATUS_NEW: gettext_noop("Нове"),
+    STATUS_PROCESSING: gettext_noop("Обробка"),
+    STATUS_SHIPPED: gettext_noop("Відправлено"),
+    STATUS_DELIVERED: gettext_noop("Доставлено"),
+    STATUS_CANCELLED: gettext_noop("Скасовано"),
 }
 
 

@@ -1,5 +1,6 @@
 from typing import List
 
+from django.utils.translation import gettext
 from django.contrib.auth.models import User
 from ninja import Router
 from ninja.errors import HttpError
@@ -43,9 +44,9 @@ def update_profile(request, payload: ProfileIn):
     new_email = payload.email.strip().lower()
     if new_email and new_email != (user.email or "").lower():
         if is_staff_user(user):
-            raise HttpError(403, "Email службового акаунта змінити не можна")
+            raise HttpError(403, gettext("Email службового акаунта змінити не можна"))
         if User.objects.filter(email__iexact=new_email).exclude(pk=user.pk).exists():
-            raise HttpError(400, "Цей email вже використовується")
+            raise HttpError(400, gettext("Цей email вже використовується"))
         user.email = new_email
         user.save(update_fields=["email"])
 

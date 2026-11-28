@@ -3,6 +3,7 @@ import secrets
 import uuid
 from datetime import timedelta
 
+from django.utils.translation import gettext
 from django.conf import settings
 from django.contrib.auth import authenticate
 from django.contrib.auth.models import User
@@ -102,9 +103,9 @@ def register(request, payload: RegisterIn):
     email = payload.email.strip().lower()
     name = payload.name.strip()
     if not email:
-        raise HttpError(400, "Вкажіть email")
+        raise HttpError(400, gettext("Вкажіть email"))
     if User.objects.filter(email__iexact=email).exists():
-        raise HttpError(400, "Обліковий запис із таким email вже існує")
+        raise HttpError(400, gettext("Обліковий запис із таким email вже існує"))
     # The username is required by Django but hidden from users — generate a
     # random, collision-free value they never see.
     username = f"u-{uuid.uuid4().hex[:20]}"
@@ -119,7 +120,7 @@ def register(request, payload: RegisterIn):
 def login(request, payload: LoginIn):
     user = authenticate(request, username=payload.email.strip(), password=payload.password)
     if user is None:
-        raise HttpError(401, "Невірний email або пароль")
+        raise HttpError(401, gettext("Невірний email або пароль"))
 
     profile = getattr(user, "profile", None)
     method = profile.preferred_2fa_method if profile else Profile.METHOD_NONE
@@ -173,7 +174,7 @@ def google_auth(request, payload: GoogleAuthIn):
     except Exception as e:
         # Surface the exact rejection reason (audience/signature/SSL/expiry).
         logger.error("Google auth failed: %s: %s", type(e).__name__, e)
-        raise HttpError(401, "Недійсний токен Google")
+        raise HttpError(401, gettext("Недійсний токен Google"))
     user = get_or_create_google_user(claims)
     return _authed(request, user, get_session_id(request))
 
@@ -200,7 +201,7 @@ def get_login_challenge(request, challenge_id: str):
         challenge.delete()  # single-use
         return result
 
-    raise HttpError(403, "Запит відхилено або протерміновано")
+    raise HttpError(403, gettext("Запит відхилено або протерміновано"))
 
 
 @router.post(
@@ -230,20 +231,20 @@ def verify_login_challenge(request, challenge_id: str, payload: VerifyOtpIn):
     )
 
     if challenge.status != LoginChallenge.STATUS_PENDING:
-        raise HttpError(403, "Код більше недійсний. Спробуйте увійти ще раз.")
+        raise HttpError(403, gettext("Код більше недійсний. Спробуйте увійти ще раз."))
     if challenge.expires_at < timezone.now():
         challenge.status = LoginChallenge.STATUS_EXPIRED
         challenge.save(update_fields=["status"])
-        raise HttpError(403, "Код протерміновано. Спробуйте увійти ще раз.")
+        raise HttpError(403, gettext("Код протерміновано. Спробуйте увійти ще раз."))
     if challenge.attempts >= MAX_OTP_ATTEMPTS:
         challenge.status = LoginChallenge.STATUS_EXPIRED
         challenge.save(update_fields=["status"])
-        raise HttpError(403, "Забагато спроб. Спробуйте увійти ще раз.")
+        raise HttpError(403, gettext("Забагато спроб. Спробуйте увійти ще раз."))
 
     if payload.code.strip() != challenge.code:
         challenge.attempts += 1
         challenge.save(update_fields=["attempts"])
-        raise HttpError(400, "Невірний код")
+        raise HttpError(400, gettext("Невірний код"))
 
     user = challenge.user
     sid = challenge.session_id or get_session_id(request)
@@ -260,12 +261,12 @@ def set_2fa_method(request, payload: Set2faMethodIn):
 
     if method == Profile.METHOD_TELEGRAM:
         if not profile.telegram_chat_id:
-            raise HttpError(400, "Спочатку підключіть Telegram")
+            raise HttpError(400, gettext("Спочатку підключіть Telegram"))
     elif method == Profile.METHOD_EMAIL:
         if not user.email:
-            raise HttpError(400, "До акаунта не прив'язано email")
+            raise HttpError(400, gettext("До акаунта не прив'язано email"))
     elif method != Profile.METHOD_NONE:
-        raise HttpError(400, "Невідомий метод")
+        raise HttpError(400, gettext("Невідомий метод"))
 
     profile.preferred_2fa_method = method
     profile.is_2fa_enabled = method != Profile.METHOD_NONE
@@ -281,16 +282,16 @@ def refresh_token(request, payload: RefreshIn):
     try:
         refresh = RefreshToken(payload.refresh)
     except Exception:
-        raise HttpError(401, "Недійсний токен оновлення")
+        raise HttpError(401, gettext("Недійсний токен оновлення"))
     profile = Profile.objects.filter(user_id=refresh.get("user_id")).first()
     if profile is None:
-        raise HttpError(401, "Сесію завершено")
+        raise HttpError(401, gettext("Сесію завершено"))
     # A refresh token must carry the current stamp. Unstamped tokens predate the
     # feature and would otherwise survive "log out everywhere" indefinitely,
     # laundering themselves into fresh access tokens on every refresh.
     stamp = refresh.get("stamp")
     if stamp is None or stamp != str(profile.security_stamp):
-        raise HttpError(401, "Сесію завершено")
+        raise HttpError(401, gettext("Сесію завершено"))
     access = refresh.access_token
     access["stamp"] = str(profile.security_stamp)
     return {"access": str(access)}
@@ -317,7 +318,7 @@ def change_password(request, payload: ChangePasswordIn):
     # Logged-in user changing their own password — must prove the current one.
     user = request.auth
     if not user.check_password(payload.current_password):
-        raise HttpError(400, "Невірний поточний пароль")
+        raise HttpError(400, gettext("Невірний поточний пароль"))
     return _set_new_password(user, payload.new_password)
 
 
@@ -355,9 +356,9 @@ def confirm_password_reset(request, payload: PasswordResetConfirmIn):
         uid = force_str(urlsafe_base64_decode(payload.uid))
         user = User.objects.get(pk=uid)
     except (ValueError, TypeError, OverflowError, User.DoesNotExist):
-        raise HttpError(400, "Недійсне посилання для відновлення пароля")
+        raise HttpError(400, gettext("Недійсне посилання для відновлення пароля"))
     if not default_token_generator.check_token(user, payload.token):
-        raise HttpError(400, "Посилання недійсне або протерміноване")
+        raise HttpError(400, gettext("Посилання недійсне або протерміноване"))
     # Anonymous → authed transition: fold any guest cart in, like the normal
     # login paths (_authed) do.
     merge_anonymous_cart(user, get_session_id(request))
