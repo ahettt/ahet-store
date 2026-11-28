@@ -70,7 +70,7 @@ class TestListProducts:
     def test_category_filter_cascades_to_subtree(self, api, tree):
         # Selecting the root returns products from the whole subtree.
         resp = api.get(LIST, {"category": tree["root"].id}).json()
-        assert sorted(p["title"] for p in resp) == ["Alpha", "Mid", "Zeta"]
+        assert sorted(p["title"] for p in resp) == ["Alpha", "Zeta"]  # Mid is inactive
 
     def test_category_filter_unknown_id_returns_empty(self, api, tree):
         assert api.get(LIST, {"category": 999999}).json() == []
@@ -80,17 +80,12 @@ class TestListProducts:
         # not error and not filter anything out.
         resp = api.get(LIST, {"q": "   "})
         assert resp.status_code == 200
-        assert len(resp.json()) == 3
+        assert len(resp.json()) == 2  # the active ones
 
     def test_nested_product_breadcrumbs_are_correct(self, api, tree):
         rows = {p["title"]: p for p in api.get(LIST).json()}
         assert [a["name"] for a in rows["Alpha"]["category"]["ancestors"]] == ["Root", "Child"]
 
-    @pytest.mark.xfail(
-        reason="BUG: the public product list does not filter is_active; "
-        "inactive products are currently returned to shoppers.",
-        strict=True,
-    )
     def test_inactive_products_are_hidden_from_public_list(self, api, tree):
         titles = [p["title"] for p in api.get(LIST).json()]
         assert "Mid" not in titles  # 'Mid' is is_active=False

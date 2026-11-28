@@ -270,6 +270,9 @@ def set_2fa_method(request, payload: Set2faMethodIn):
     profile.preferred_2fa_method = method
     profile.is_2fa_enabled = method != Profile.METHOD_NONE
     profile.save(update_fields=["preferred_2fa_method", "is_2fa_enabled"])
+    # request.auth may hold an older Profile instance cached by the auth layer;
+    # point it at the updated one so the response reflects the change.
+    user.profile = profile
     return user
 
 

@@ -87,12 +87,6 @@ def test_unknown_method_rejected(post_json, bearer, make_user):
     assert Profile.objects.get(user=user).preferred_2fa_method == Profile.METHOD_NONE
 
 
-@pytest.mark.xfail(
-    reason="BUG: /2fa/method returns a stale UserOut — the auth layer caches "
-    "user.profile before the handler mutates a separate Profile instance, so the "
-    "response echoes the pre-change 2FA fields even though the DB is updated.",
-    strict=True,
-)
 @pytest.mark.django_db
 def test_set_method_response_reflects_change(post_json, bearer, make_user):
     user = make_user("echo", email="echo@example.com")

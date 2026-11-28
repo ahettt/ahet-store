@@ -37,7 +37,12 @@ def list_products(
     sort: Optional[str] = None,
     category: Optional[int] = None,
 ):
-    products = Product.objects.select_related("category").prefetch_related("gallery")
+    # Inactive products are withdrawn from sale and never listed to shoppers.
+    products = (
+        Product.objects.filter(is_active=True)
+        .select_related("category")
+        .prefetch_related("gallery")
+    )
 
     # Cascading category filter: selecting a parent returns products from the
     # whole subtree. One indexed prefix subquery, inlined into the product query.
@@ -89,7 +94,8 @@ def get_suggestions(request, q: str = ""):
         scored.append((cat.sim, SuggestionOut(text=cat.name, type="category")))
 
     products = (
-        Product.objects.annotate(sim=TrigramWordSimilarity(ql, Lower("title")))
+        Product.objects.filter(is_active=True)
+        .annotate(sim=TrigramWordSimilarity(ql, Lower("title")))
         .filter(sim__gte=SIMILARITY_THRESHOLD)
         .order_by("-sim")[:MAX_SUGGESTIONS * 2]
     )

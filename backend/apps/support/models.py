@@ -317,4 +317,4 @@ class ActionApproval(models.Model):
         ordering = ["-created_at"]
 
     def __str__(self):
-        return f"{self.action_type} x{self.amount or self.percent} [{self.status}]"
+        return f"{self.action_type} x{self.amount} [{self.status}]"

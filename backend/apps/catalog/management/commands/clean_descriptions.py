@@ -43,7 +43,22 @@ def clean(text: str) -> str:
         out = out[m.end():]
     out = STRAY_MEDIA.sub(" ", out)
     out = out.replace("{", " ").replace("}", " ")
-    return re.sub(r"\s+", " ", out).strip()
+    return end_on_sentence(re.sub(r"\s+", " ", out).strip())
+
+
+SENTENCE_END = re.compile(r"[.!?…»)](?=\s|$)")
+
+
+def end_on_sentence(text: str) -> str:
+    """The source store cut long descriptions at a fixed length, mid-word. Drop the
+    unfinished tail back to the last complete sentence; if that would throw away
+    most of the text, keep it and mark the cut with an ellipsis instead."""
+    if not text or text[-1] in ".!?…»)":
+        return text
+    ends = [m.end() for m in SENTENCE_END.finditer(text)]
+    if ends and ends[-1] >= len(text) * 0.5:
+        return text[: ends[-1]].rstrip()
+    return text.rstrip(" ,;:-–") + "…"
 
 
 class Command(BaseCommand):

@@ -69,6 +69,5 @@ def create_review(request, product_id: int, payload: ReviewIn):
         product=product,
         defaults=defaults,
     )
-    product.recompute_rating()
     # Return the caller's review with its replies prefetched.
     return _reviews_qs(product_id).get(user=request.auth)

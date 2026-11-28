@@ -7,6 +7,7 @@ from apps.accounts.jwt_auth import StampedJWTAuth as JWTAuth
 from apps.catalog.models import Product
 from apps.catalog.schemas import ProductOut
 from apps.catalog.tree import attach_ancestors
+from apps.core.permissions import forbid_staff
 
 from .models import Favorite
 
@@ -56,7 +57,9 @@ def list_wishlist(request):
 )
 def toggle_wishlist(request, product_id: int):
     # Idempotent toggle: add if missing, remove if present. Returns the new state
-    # so the client can reconcile its optimistic update.
+    # so the client can reconcile its optimistic update. Staff accounts do not
+    # shop, so they cannot build a wishlist (same rule as cart and reviews).
+    forbid_staff(request.auth)
     product = get_object_or_404(Product, id=product_id)
     favorite, created = Favorite.objects.get_or_create(
         user=request.auth, product=product

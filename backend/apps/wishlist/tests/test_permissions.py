@@ -104,12 +104,6 @@ def test_staff_may_read_wishlist(api, bearer, make_user):
     assert api.get(LIST, headers=bearer(staff)).status_code == 200
 
 
-@pytest.mark.xfail(
-    reason="BUG: toggle_wishlist never calls forbid_staff, so staff (employees) "
-    "can add products to a wishlist — a shopping action the app forbids for staff "
-    "everywhere else (cart.add, reviews, support). Should return 403.",
-    strict=False,
-)
 @pytest.mark.django_db
 def test_staff_cannot_toggle_wishlist(api, bearer, make_user, product_factory):
     staff = make_user("stf", is_staff=True)
@@ -121,11 +115,6 @@ def test_staff_cannot_toggle_wishlist(api, bearer, make_user, product_factory):
     assert Favorite.objects.count() == 0
 
 
-@pytest.mark.xfail(
-    reason="BUG: superuser (is_staff via is_staff_user) is likewise not blocked "
-    "from the mutating toggle. Should return 403.",
-    strict=False,
-)
 @pytest.mark.django_db
 def test_superuser_cannot_toggle_wishlist(api, bearer, make_user, product_factory):
     owner = make_user("owner", is_superuser=True)

@@ -119,13 +119,6 @@ class TestDunderStr:
         )
         assert "750" in str(appr)
 
-    @pytest.mark.xfail(
-        reason="BUG: ActionApproval.__str__ references self.percent, a field "
-        "removed in migration 0010. When amount is falsy the `amount or "
-        "self.percent` fallback raises AttributeError.",
-        raises=AttributeError,
-        strict=True,
-    )
     def test_action_approval_str_with_zero_amount(self, make_user):
         t = SupportTicket.objects.create(user=make_user("s4"))
         appr = ActionApproval.objects.create(
