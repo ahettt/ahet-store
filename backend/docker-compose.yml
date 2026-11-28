@@ -35,8 +35,10 @@ services:
     environment:
       DB_HOST: db
       DB_PORT: 5432
+    # Bound to localhost only: nginx on the host proxies /api to it. WEB_PORT
+    # lets several apps share one server.
     ports:
-      - "8000:8000"
+      - "127.0.0.1:${WEB_PORT:-8002}:8000"
     volumes:
       # Persist user uploads and collected static files on the host so a
       # reverse proxy (Nginx) can serve them and they survive rebuilds.
